@@ -11,8 +11,8 @@
       <nav aria-label="Main">
         <strong>dm.</strong>
         <div>
-          <a href="#projects">Projects</a>
           <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
           <a href="https://www.linkedin.com/in/dpbeing/">LinkedIn ↗</a>
         </div>
       </nav>
@@ -22,7 +22,7 @@
         <div class="intro">
           <span class="small">SENIOR DATA ENGINEER · SYDNEY</span>
           <h1>Deep Mehta</h1>
-          <p>I build data platforms and AI tools for investigations. At Revenue NSW, I brought seven years of corporate ownership history into one search. In my independent work, I build agents whose answers can be checked against the original evidence.</p>
+          <p>I build data platforms and lead delivery across government and banking. At Revenue NSW, I brought seven years of corporate ownership history into one secure search. At Westpac, I built Kafka consumer ingestion for loan events and led delivery across five-plus data engineering initiatives.</p>
           <div class="links">
             <a class="button" href="Deep_Mehta_Resume.pdf" download>Download resume ↓</a>
             <a href="https://github.com/databydeep">GitHub ↗</a>
@@ -34,15 +34,6 @@
           <div><strong>~624k</strong><span>relationships modelled</span></div>
         </aside>
       </div>
-      <section class="feature">
-        <span class="small">REVENUE NSW · SELECTED WORK</span>
-        <h2>From 5–10 SQL queries to one business search</h2>
-        <div class="case-body">
-          <p>Auditors used to join records and trace ownership by running roughly 5–10 SQL queries per investigation. I built a dashboard that starts with an ABN or ACN and brings those steps into one workflow.</p>
-          <p>LangGraph retrieves historical group records. Amazon Neptune exposes ownership paths. Auditors can ask follow-up questions and see, in one click, which businesses joined a group between financial years.</p>
-          <p>I restricted the dashboard to allow-listed intents and sanitised requests before sending them to Amazon Bedrock. The project targets an 80%+ reduction in investigation effort.</p>
-        </div>
-      </section>
       <section id="experience">
         <h2>Experience</h2>
         <details open>
@@ -50,15 +41,16 @@
             <strong>Revenue NSW · Senior Data Engineer</strong>
             <time>Jul 2024 – Present</time>
           </summary>
-          <p>Built and maintained 200+ ETL jobs. Used Splink to link records across systems and test-driven development to verify historical grouping rules.</p>
+          <p>Built a secure generative AI dashboard that brings 5–10 investigation queries into one ABN or ACN search. LangGraph and Amazon Neptune support evidence-led exploration of ownership paths and changes across seven financial years. Privacy-by-design controls restrict requests to allow-listed intents before they reach Amazon Bedrock.</p>
+          <p>Built and maintained 200+ ETL jobs, and used Splink with PySpark to link records across source systems. Applied test-driven development to verify historical grouping rules.</p>
         </details>
-        <details>
+        <details open>
           <summary>
             <strong>Cognizant · Solution Engineer, Big Data</strong>
             <time>Jun 2021 – Feb 2024</time>
           </summary>
           <p>Led end-to-end design and delivery across 5+ Westpac data engineering initiatives, translating stakeholder priorities into production pipelines and near-real-time metrics while coordinating distributed delivery teams.</p>
-          <p>Built the subscriber/consumer framework for a Westpac banker loan dashboard. Consumed customer login, application draft-save and submission events from Kafka topics; managed topic subscriptions, schema management, partitioning, delivery guarantees and recovery; persisted events to HBase and the data lake for analytics. Producer APIs were owned by another team.</p>
+          <p><span class="small">WESTPAC · KAFKA · HBASE · DATA LAKE</span><br>Built the subscriber/consumer framework for a banker loan dashboard. Consumed customer login, application draft-save and submission events from Kafka topics; managed topic subscriptions, schema management, partitioning, delivery guarantees and recovery; persisted events to HBase and the data lake for analytics. Producer APIs were owned by another team.</p>
           <p>Built reusable Python libraries that reduced repeat development work and contributed to a 20% reduction in project costs.</p>
         </details>
         <details>
@@ -76,16 +68,24 @@
           <p>Delivered anti-money-laundering technology for HSBC Correspondent Banking, supporting suspicious-transaction monitoring and regulatory reporting across markets.</p>
         </details>
       </section>
+      <section class="feature">
+        <span class="small">REVENUE NSW · SELECTED WORK</span>
+        <h2>From 5–10 SQL queries to one business search</h2>
+        <div class="case-body">
+          <p>Auditors used to join records and trace ownership by running roughly 5–10 SQL queries per investigation. I built a dashboard that starts with an ABN or ACN and brings those steps into one workflow.</p>
+          <p>LangGraph retrieves historical group records. Amazon Neptune exposes ownership paths. Auditors can ask follow-up questions and see, in one click, which businesses joined a group between financial years.</p>
+          <p>I restricted the dashboard to allow-listed intents and sanitised requests before sending them to Amazon Bedrock. The project targets an 80%+ reduction in investigation effort.</p>
+        </div>
+      </section>
       <section id="projects">
         <h2>Independent projects</h2>
-        <article class="feature">
-          <span class="small">PYTHON · GITHUB ACTIONS · PYTORCH · HUGGING FACE</span>
-          <h3>CI Failure Investigator</h3>
-          <p>One pytest build left 22 failed jobs. I grouped them into three failed-step names and linked each job to its original evidence. Explore 387 jobs from 10 public runs across five projects, or load the latest failed run.</p>
-          <p>I tested a LoRA-tuned model on 15 held-out routing questions. Its score fell from 5 to 3 correct, so the API blocks that adapter from serving requests.</p>
-          <a href="ci-investigator/">Investigate a failed build ↗</a>
-        </article>
         <div class="projects">
+          <article>
+            <span class="small">PYTHON · GITHUB ACTIONS · PYTORCH · HUGGING FACE</span>
+            <h3>CI Failure Investigator</h3>
+            <p>Groups CI failures into actionable patterns and links each result to its original build evidence. Includes an evaluation harness for comparing model changes against held-out routing questions.</p>
+            <a href="ci-investigator/">Investigate a failed build ↗</a>
+          </article>
           <article>
             <span class="small">LLM TOOL CALLING · DUCKDB</span>
             <h3>NSW rental insights</h3>
@@ -95,7 +95,7 @@
           <article>
             <span class="small">REAL-TIME DATA · GTFS</span>
             <h3>Sydney rail delays</h3>
-            <p>Which lines are running at least two minutes late? The agent joins live trip updates with station and route names to answer in the terms a passenger uses.</p>
+            <p>The agent joins live trip updates with station and route names to answer which lines are running late.</p>
           </article>
         </div>
       </section>
