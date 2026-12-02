@@ -22,16 +22,16 @@
         <div class="intro">
           <span class="small">SENIOR DATA ENGINEER · SYDNEY</span>
           <h1>Deep Mehta</h1>
-          <p>I build data platforms and lead delivery across government and banking. At Revenue NSW, I brought seven years of corporate ownership history into one secure search. At Westpac, I built Kafka consumer ingestion for loan events and led delivery across five-plus data engineering initiatives.</p>
+          <p>I design and build data platforms for banking and government. At Westpac, I built Kafka consumers that turn loan application events into analytics data. At Revenue NSW, I use Spark, graph modelling and generative AI to help auditors trace who owns a business and how that ownership has changed.</p>
           <div class="links">
             <a class="button" href="Deep_Mehta_Resume.pdf" download>Download resume ↓</a>
             <a href="https://github.com/databydeep">GitHub ↗</a>
           </div>
         </div>
-        <aside aria-label="Scale of my work at Revenue NSW">
-          <div><strong>200+</strong><span>ETL jobs built and maintained</span></div>
-          <div><strong>~712k</strong><span>nodes in the grouping graph</span></div>
-          <div><strong>~624k</strong><span>relationships modelled</span></div>
+        <aside aria-label="Engineering skills">
+          <div><strong>Data pipelines</strong><span>Python · SQL · Spark · Kafka</span></div>
+          <div><strong>Graph analytics</strong><span>Entity resolution · Amazon Neptune</span></div>
+          <div><strong>Applied AI</strong><span>LangGraph · Amazon Bedrock</span></div>
         </aside>
       </div>
       <section id="experience">
@@ -41,7 +41,12 @@
             <strong>Revenue NSW · Senior Data Engineer</strong>
             <time>Jul 2024 – Present</time>
           </summary>
-          <p>Built a secure generative AI dashboard that brings 5–10 investigation queries into one ABN or ACN search. LangGraph and Amazon Neptune support evidence-led exploration of ownership paths and changes across seven financial years. Privacy-by-design controls restrict requests to allow-listed intents before they reach Amazon Bedrock.</p>
+          <article aria-labelledby="revenue-dashboard">
+            <span class="small">REVENUE NSW · SELECTED WORK</span>
+            <h3 id="revenue-dashboard">From 5–10 SQL queries to one business search dashboard</h3>
+            <p>I built a secure dashboard that lets auditors enter an ABN or ACN, trace corporate ownership and see which businesses joined a group between financial years.</p>
+            <p>LangGraph retrieves historical records and Amazon Neptune provides the ownership paths. I restricted requests to approved investigation tasks and sanitised them before sending them to Amazon Bedrock. The project targets an 80%+ reduction in investigation effort.</p>
+          </article>
           <p>Built and maintained 200+ ETL jobs, and used Splink with PySpark to link records across source systems. Applied test-driven development to verify historical grouping rules.</p>
         </details>
         <details open>
@@ -67,15 +72,6 @@
           </summary>
           <p>Delivered anti-money-laundering technology for HSBC Correspondent Banking, supporting suspicious-transaction monitoring and regulatory reporting across markets.</p>
         </details>
-      </section>
-      <section class="feature">
-        <span class="small">REVENUE NSW · SELECTED WORK</span>
-        <h2>From 5–10 SQL queries to one business search</h2>
-        <div class="case-body">
-          <p>Auditors used to join records and trace ownership by running roughly 5–10 SQL queries per investigation. I built a dashboard that starts with an ABN or ACN and brings those steps into one workflow.</p>
-          <p>LangGraph retrieves historical group records. Amazon Neptune exposes ownership paths. Auditors can ask follow-up questions and see, in one click, which businesses joined a group between financial years.</p>
-          <p>I restricted the dashboard to allow-listed intents and sanitised requests before sending them to Amazon Bedrock. The project targets an 80%+ reduction in investigation effort.</p>
-        </div>
       </section>
       <section id="projects">
         <h2>Independent projects</h2>
