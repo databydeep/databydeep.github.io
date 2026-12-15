@@ -6,6 +6,18 @@
 <title>Deep Mehta · Senior Data Engineer, Sydney</title>
 <meta name="description" content="Deep Mehta builds graph analytics, real-time streaming pipelines and guarded AI search for government auditors and banks. Revenue NSW, Westpac, HSBC.">
 <meta name="theme-color" content="#15130f">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://databydeep.github.io/">
+<meta property="og:title" content="Deep Mehta · Senior Data Engineer, Sydney">
+<meta property="og:description" content="Graph analytics, real-time streaming and guarded AI search for government and banking.">
+<meta property="og:image" content="https://databydeep.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://databydeep.github.io/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
@@ -121,6 +133,30 @@ h3{font:600 clamp(26px,2.6vw,36px)/1.15 Inter,sans-serif;letter-spacing:-.035em;
 .replay .actions{display:flex;gap:10px;flex-wrap:wrap}
 .replay .btn{padding:11px 18px}
 
+/* ask-the-graph demo */
+.ask .graph svg text.pct{fill:var(--on-ink-mute);font:500 10.5px 'JetBrains Mono',monospace}
+.ask .graph .edge.hl{stroke:var(--signal);stroke-width:3}
+.ask .graph .edge.ghost{stroke-dasharray:4 5;opacity:.45}
+.ask .graph .n.hl rect{stroke:var(--signal);fill:#3a2418}
+.chat{max-height:250px;overflow-y:auto;padding:16px 18px;display:grid;gap:10px;border-top:1px solid #ffffff1a;scroll-behavior:smooth}
+.msg{max-width:92%;font-size:14.5px;line-height:1.5;padding:10px 13px;border-radius:12px}
+.msg.you{justify-self:end;background:var(--on-ink);color:var(--ink);border-bottom-right-radius:4px}
+.msg.bot{background:#ffffff0f;border:1px solid #ffffff17;border-bottom-left-radius:4px}
+.msg.bot.blocked{border-color:var(--signal);background:#e2531f14}
+.msg .path{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:8px;font:500 12px 'JetBrains Mono',monospace;color:var(--signal)}
+.msg .path span{background:#e2531f1f;padding:3px 7px;border-radius:5px}
+.msg code{display:block;margin-top:8px;font:500 11.5px/1.5 'JetBrains Mono',monospace;color:var(--on-ink-mute);white-space:pre-wrap;word-break:break-word}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 12px}
+.chips button{font:500 12.5px Inter,sans-serif;color:var(--on-ink);background:transparent;border:1px solid #ffffff2e;border-radius:999px;padding:6px 11px;cursor:pointer}
+.chips button:hover{border-color:var(--signal);color:#fff}
+.askbar{display:flex;gap:8px;padding:0 18px 18px}
+.askbar input{flex:1;min-width:0;font:15px Inter,sans-serif;color:var(--on-ink);background:#ffffff0d;border:1px solid #ffffff2e;border-radius:999px;padding:11px 16px}
+.askbar input::placeholder{color:var(--on-ink-mute)}
+.askbar .btn{padding:10px 18px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:500 12px 'JetBrains Mono',monospace;color:var(--mute)}
+.flow span{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 8px}
+.flow i{font-style:normal;color:var(--signal)}
+
 /* earlier roles */
 .earlier{margin-top:clamp(36px,4vw,56px);border-top:1px solid var(--line)}
 .earlier details{border-bottom:1px solid var(--line)}
@@ -153,16 +189,41 @@ h3{font:600 clamp(26px,2.6vw,36px)/1.15 Inter,sans-serif;letter-spacing:-.035em;
 .stack h3{font-size:17px;margin:0 0 14px;letter-spacing:-.01em}
 .stack ul{display:flex;flex-wrap:wrap;gap:6px}
 .stack li{font-size:14px;padding:6px 10px;border-radius:6px;background:var(--card);border:1px solid var(--line)}
+.cloud{margin-top:56px;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.cloud-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:22px 24px;border-bottom:1px solid var(--line)}
+.cloud-top h3{margin:0;font-size:22px}
+.cloud-top p{color:var(--mute);font-size:14.5px;margin-top:4px;max-width:62ch}
+.cloud .seg{background:#e8e2d5}
+.cloud .seg button{color:var(--mute)}
+.cloud .seg button[aria-pressed=true]{background:var(--ink);color:var(--on-ink)}
+.cloud table{width:100%;border-collapse:collapse;font-size:15px}
+.cloud th,.cloud td{text-align:left;padding:13px 24px;border-top:1px solid var(--line);vertical-align:top}
+.cloud tr:first-child th,.cloud tr:first-child td{border-top:0}
+.cloud th{font:500 12px/1.6 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);width:34%}
+.cloud td{font-weight:600}
+.cloud td small{display:block;font-weight:400;color:var(--mute);font-size:13px;margin-top:2px}
+.cloud td.fade{animation:fade .35s ease}
+@keyframes fade{from{opacity:0}}
+.used{display:inline-block;margin-left:8px;font:500 10.5px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--moss);padding:2px 6px;border-radius:4px;vertical-align:2px}
+.cloud-foot{padding:14px 24px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mute)}
 
 /* background */
-.tl{display:grid;grid-template-columns:200px 1fr;gap:4%;padding:24px 0;border-top:1px solid var(--line)}
-.tl .mono{color:var(--mute);padding-top:5px}
-.tl strong{font-size:20px;letter-spacing:-.02em}
-.tl p{color:var(--mute);margin-top:4px;font-size:15.5px}
-.creds{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
-.creds div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
-.creds .mono{color:var(--moss)}
-.creds strong{display:block;margin-top:8px;font-size:16px;line-height:1.4}
+.line{position:relative;margin-left:8px;padding-left:40px}
+.line:before{content:'';position:absolute;left:0;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--signal),var(--line) 30%,var(--line))}
+.stop{position:relative;display:grid;grid-template-columns:150px 1fr;gap:3%;padding:18px 0}
+.stop:before{content:'';position:absolute;left:-46px;top:24px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.stop.now:before{background:var(--signal);border-color:var(--signal);box-shadow:0 0 0 6px #e2531f2e}
+.stop.mini:before{left:-44px;top:26px;width:10px;height:10px;border-color:var(--moss);background:var(--moss)}
+.stop .mono{color:var(--mute);padding-top:5px}
+.stop .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.stop.mini .card{background:transparent;border:0;padding:4px 0}
+.stop strong{font-size:19px;letter-spacing:-.02em}
+.stop.mini strong{font-size:16px}
+.stop .where{display:block;font-size:14px;color:var(--mute);margin-top:2px}
+.stop p{color:var(--mute);margin-top:8px;font-size:15.5px}
+.stop .tags{margin-top:12px}
+.stop .tags li{font-size:11px;padding:5px 8px}
+.stop.mini .mono{color:var(--moss)}
 
 /* contact */
 .contact{background:var(--ink);color:var(--on-ink);border:0}
@@ -201,6 +262,10 @@ footer a:hover{color:var(--on-ink)}
   .earlier summary{grid-template-columns:1fr 24px}
   .earlier summary .mono{grid-column:1;grid-row:2}
   footer .wrap{flex-direction:column}
+  .stop{grid-template-columns:1fr;gap:6px}
+  .cloud th,.cloud td{padding:12px 16px}
+  .cloud th{width:42%}
+  .chat{max-height:340px}
 }
 </style>
 <script>document.documentElement.classList.add('js')</script>
@@ -266,6 +331,7 @@ footer a:hover{color:var(--on-ink)}
           <div class="beats">
             <div class="beat"><span class="mono">The gap</span><ul><li>Ownership and control records were spread across source systems with no shared customer key.</li><li>Answering “who controlled this business last year?” took several manual queries per investigation.</li></ul></div>
             <div class="beat"><span class="mono">What I built</span><ul><li>Entity matching across sources with PySpark and Splink.</li><li>An ownership graph in Amazon Neptune, traversed with Gremlin.</li><li>LangGraph retrieval over seven financial years, with follow-up questions in context.</li><li>Privacy by design: allow-listed intents and sanitised inputs before anything reaches Amazon Bedrock.</li></ul></div>
+            <div class="beat"><span class="mono">How it answers</span><div class="flow"><span>question</span><i>→</i><span>allow-listed intent</span><i>→</i><span>sanitised input</span><i>→</i><span>LangGraph tool call</span><i>→</i><span>Neptune traversal</span><i>→</i><span>answer + evidence path</span></div></div>
           </div>
           <div class="outcomes">
             <div><b>1</b><span>ABN or ACN search in place of a stack of manual queries</span></div>
@@ -275,27 +341,23 @@ footer a:hover{color:var(--on-ink)}
           <ul class="tags"><li>PySpark</li><li>Splink</li><li>Amazon Neptune</li><li>Gremlin</li><li>LangGraph</li><li>Bedrock</li><li>Terraform</li><li>TDD</li></ul>
         </div>
 
-        <figure class="panel" aria-label="Interactive ownership trace">
+        <figure class="panel ask" aria-label="Ask the ownership graph">
           <div class="panel-top">
-            <strong>Who owns Cove Logistics?</strong>
+            <strong>Ask the ownership graph</strong>
             <div class="seg" role="group" aria-label="Financial year">
               <button type="button" data-fy="24" aria-pressed="false">FY24</button>
               <button type="button" data-fy="25" aria-pressed="true">FY25</button>
             </div>
           </div>
-          <div class="graph" aria-hidden="true">
-            <svg viewBox="0 0 420 250">
-              <path class="edge" id="e-bay" d="M210 46 C210 86 105 76 105 116"/>
-              <path class="edge on" id="e-reef" d="M210 46 C210 86 315 76 315 116"/>
-              <path class="edge off" id="e-bay-cove" d="M105 136 C105 176 210 166 210 204"/>
-              <path class="edge on" id="e-reef-cove" d="M315 136 C315 176 210 166 210 204"/>
-              <g class="n root"><rect x="148" y="16" width="124" height="34" rx="9"/><text x="210" y="38" text-anchor="middle">Harbour Group</text></g>
-              <g class="n" id="n-bay"><rect x="50" y="110" width="110" height="34" rx="9"/><text x="105" y="132" text-anchor="middle">Bay Holdings</text></g>
-              <g class="n hot" id="n-reef"><rect x="260" y="110" width="110" height="34" rx="9"/><text x="315" y="132" text-anchor="middle">Reef Capital</text></g>
-              <g class="n hot"><rect x="146" y="200" width="128" height="34" rx="9"/><text x="210" y="222" text-anchor="middle">Cove Logistics</text></g>
-            </svg>
-          </div>
-          <figcaption class="panel-foot"><span class="mono">Ownership trace · fictional data</span><span id="trace" aria-live="polite">In FY25, Cove moved from Bay Holdings to Reef Capital. Follow the new path up and Harbour Group is still the ultimate owner.</span></figcaption>
+          <div class="graph" aria-hidden="true"><svg id="og" viewBox="0 0 440 250"></svg></div>
+          <div class="chat" id="chat" role="log" aria-live="polite"></div>
+          <div class="chips" id="chips" aria-label="Suggested questions"></div>
+          <form class="askbar" id="askForm" autocomplete="off">
+            <label class="skip" for="askInput">Ask a question</label>
+            <input id="askInput" maxlength="160" placeholder="Who controls Tide Freight?">
+            <button class="btn btn-primary" type="submit">Ask</button>
+          </form>
+          <figcaption class="panel-foot" style="min-height:0"><span class="mono">Fictional data · allow-listed intents · runs in your browser</span>A small model of the real dashboard: questions are matched to approved intents, inputs are sanitised, and every answer shows the graph path behind it.</figcaption>
         </figure>
       </article>
 
@@ -385,13 +447,32 @@ footer a:hover{color:var(--on-ink)}
     <div class="wrap">
       <div class="sec-head">
         <span class="mono">03 / Stack</span>
-        <div><h2>Tools I reach for</h2></div>
+        <div>
+          <h2>Skills that <span class="serif">travel</span></h2>
+          <p>Grouped by what they do rather than whose cloud they run on.</p>
+        </div>
       </div>
       <div class="stack reveal">
-        <div><h3>Applied AI and graph</h3><ul><li>Amazon Bedrock</li><li>LangGraph</li><li>LLM tool calling</li><li>Amazon Neptune</li><li>Gremlin</li><li>Splink</li></ul></div>
-        <div><h3>Engineering</h3><ul><li>Python</li><li>SQL</li><li>PySpark</li><li>Spark Streaming</li><li>Scala</li><li>Kafka</li><li>FastAPI</li><li>TDD</li></ul></div>
-        <div><h3>AWS</h3><ul><li>Glue</li><li>S3</li><li>Lambda</li><li>DynamoDB</li><li>IAM</li><li>Secrets Manager</li></ul></div>
-        <div><h3>Platforms and delivery</h3><ul><li>Terraform</li><li>GitLab CI/CD</li><li>SonarQube</li><li>Databricks</li><li>Snowflake</li><li>Azure Synapse</li></ul></div>
+        <div><h3>Data engineering</h3><ul><li>Python</li><li>SQL</li><li>PySpark</li><li>Scala</li><li>Batch ETL / ELT</li><li>Data lakes and warehouses</li><li>Data modelling</li><li>TDD</li></ul></div>
+        <div><h3>Streaming</h3><ul><li>Kafka</li><li>Spark Streaming</li><li>Schemas and partitioning</li><li>Delivery guarantees</li><li>HBase</li></ul></div>
+        <div><h3>Applied AI and graph</h3><ul><li>LLM tool calling</li><li>LangGraph</li><li>Retrieval</li><li>Guardrails</li><li>Graph modelling</li><li>Gremlin</li><li>Entity resolution (Splink)</li></ul></div>
+        <div><h3>Platforms and delivery</h3><ul><li>AWS</li><li>Azure Synapse</li><li>Databricks</li><li>Snowflake</li><li>DuckDB</li><li>Terraform</li><li>GitLab CI/CD</li><li>GitHub Actions</li><li>Docker</li><li>FastAPI</li></ul></div>
+      </div>
+
+      <div class="cloud reveal">
+        <div class="cloud-top">
+          <div>
+            <h3>The same platform, on any cloud</h3>
+            <p>My production platform work is on AWS. These are the building blocks I use and the service that fills each role on Azure and Google Cloud.</p>
+          </div>
+          <div class="seg" role="group" aria-label="Cloud provider">
+            <button type="button" data-cloud="aws" aria-pressed="true">AWS</button>
+            <button type="button" data-cloud="azure" aria-pressed="false">Azure</button>
+            <button type="button" data-cloud="gcp" aria-pressed="false">Google Cloud</button>
+          </div>
+        </div>
+        <table><tbody id="cloudRows"></tbody></table>
+        <div class="cloud-foot"><span class="used" style="margin:0 6px 0 0">used</span>marks services I have used in production or delivery work.</div>
       </div>
     </div>
   </section>
@@ -402,16 +483,14 @@ footer a:hover{color:var(--on-ink)}
         <span class="mono">04 / Background</span>
         <div><h2>From AML in Pune to <span class="serif">AI in Sydney</span></h2></div>
       </div>
-      <div class="reveal">
-        <div class="tl"><span class="mono">2024 – now</span><div><strong>Senior Data Engineer · Revenue NSW</strong><p>Graph ownership tracing, guarded AI search and 200+ ETL jobs on AWS.</p></div></div>
-        <div class="tl"><span class="mono">2021 – 2024</span><div><strong>Solution Engineer, Big Data · Cognizant for Westpac</strong><p>Kafka consumer framework for the banker loan dashboard; led 5+ data initiatives.</p></div></div>
-        <div class="tl"><span class="mono">2018 – 2021</span><div><strong>Technology Analyst · Infosys for Westpac</strong><p>Onshore delivery lead; Spark transformations for the Unsecured Loans programme.</p></div></div>
-        <div class="tl"><span class="mono">2015 – 2018</span><div><strong>Senior Systems Engineer · Infosys for HSBC</strong><p>Anti-money-laundering monitoring and regulatory reporting for Correspondent Banking.</p></div></div>
-      </div>
-      <div class="creds reveal">
-        <div><span class="mono">Certification · 2021</span><strong>AWS Certified Big Data – Specialty</strong></div>
-        <div><span class="mono">Certification · 2025</span><strong>Databricks Generative AI Fundamentals</strong></div>
-        <div><span class="mono">Education · 2009–2013</span><strong>BE, Computer Engineering<br>Government Engineering College</strong></div>
+      <div class="line reveal">
+        <div class="stop now"><span class="mono">2024 – now</span><div class="card"><strong>Senior Data Engineer</strong><span class="where">Revenue NSW · Sydney</span><p>Ownership graph, guarded AI search for auditors and 200+ ETL jobs on AWS.</p><ul class="tags"><li>Neptune</li><li>LangGraph</li><li>Bedrock</li><li>Glue</li></ul></div></div>
+        <div class="stop mini"><span class="mono">2025</span><div class="card"><strong>Databricks Generative AI Fundamentals</strong></div></div>
+        <div class="stop"><span class="mono">2021 – 2024</span><div class="card"><strong>Solution Engineer, Big Data</strong><span class="where">Cognizant · client Westpac · Sydney</span><p>Kafka consumer framework for the banker loan dashboard; led 5+ data initiatives.</p><ul class="tags"><li>Kafka</li><li>HBase</li><li>Python</li></ul></div></div>
+        <div class="stop mini"><span class="mono">2021</span><div class="card"><strong>AWS Certified Big Data – Specialty</strong></div></div>
+        <div class="stop"><span class="mono">2018 – 2021</span><div class="card"><strong>Technology Analyst</strong><span class="where">Infosys · client Westpac · Sydney</span><p>Onshore delivery lead across two locations; Spark transformations for the Unsecured Loans programme.</p><ul class="tags"><li>Spark</li><li>Scala</li></ul></div></div>
+        <div class="stop"><span class="mono">2015 – 2018</span><div class="card"><strong>Senior Systems Engineer</strong><span class="where">Infosys · client HSBC · Pune</span><p>Anti-money-laundering monitoring and regulatory reporting for Correspondent Banking.</p><ul class="tags"><li>Oracle FCCM</li><li>SQL</li></ul></div></div>
+        <div class="stop mini"><span class="mono">2009 – 2013</span><div class="card"><strong>BE, Computer Engineering</strong><span class="where">Government Engineering College</span></div></div>
       </div>
     </div>
   </section>
@@ -511,26 +590,158 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   requestAnimationFrame(frame);
 })();
 
-// Case 01: ownership trace across financial years.
+// Case 01: ask the ownership graph. Fictional data, allow-listed intents only.
 (() => {
-  const btns = document.querySelectorAll('.seg button');
-  const trace = document.getElementById('trace');
-  const $ = id => document.getElementById(id);
-  const copy = {
-    24: 'In FY24, Bay Holdings owned Cove Logistics, and Harbour Group sat above Bay. Switch to FY25 to see what changed.',
-    25: 'In FY25, Cove moved from Bay Holdings to Reef Capital. Follow the new path up and Harbour Group is still the ultimate owner.'
+  const N = {
+    harbour: {label: 'Harbour Group', x: 220, y: 34, w: 130},
+    bay: {label: 'Bay Holdings', x: 110, y: 124, w: 116},
+    reef: {label: 'Reef Capital', x: 330, y: 124, w: 116},
+    cove: {label: 'Cove Logistics', x: 110, y: 216, w: 128},
+    tide: {label: 'Tide Freight', x: 330, y: 216, w: 116}
   };
-  btns.forEach(b => b.addEventListener('click', () => {
-    const old = b.dataset.fy === '24';
-    btns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    $('e-bay-cove').setAttribute('class', 'edge ' + (old ? 'on' : 'off'));
-    $('e-reef-cove').setAttribute('class', 'edge ' + (old ? 'off' : 'on'));
-    $('e-bay').setAttribute('class', 'edge' + (old ? ' on' : ''));
-    $('e-reef').setAttribute('class', 'edge' + (old ? '' : ' on'));
-    $('n-bay').setAttribute('class', 'n' + (old ? ' hot' : ''));
-    $('n-reef').setAttribute('class', 'n' + (old ? '' : ' hot'));
-    trace.textContent = copy[b.dataset.fy];
+  const common = [['harbour', 'bay', 100], ['harbour', 'reef', 80], ['reef', 'tide', 50], ['bay', 'tide', 50]];
+  const E = {24: [...common, ['bay', 'cove', 100]], 25: [...common, ['reef', 'cove', 100]]};
+  const allEdges = [...common, ['bay', 'cove', 100], ['reef', 'cove', 100]];
+  const svg = document.getElementById('og'), chat = document.getElementById('chat');
+  const input = document.getElementById('askInput'), fyBtns = document.querySelectorAll('.ask .seg button');
+  let fy = 25, hl = {nodes: new Set(), edges: new Set()};
+  const has = (f, a, b) => E[f].some(e => e[0] === a && e[1] === b);
+  const parents = (f, id) => E[f].filter(e => e[1] === id);
+  const children = (f, id) => E[f].filter(e => e[0] === id);
+
+  function draw() {
+    const ns = 'http://www.w3.org/2000/svg', el = (t, a) => { const n = document.createElementNS(ns, t); for (const k in a) n.setAttribute(k, a[k]); return n; };
+    svg.replaceChildren();
+    for (const [a, b, pct] of allEdges) {
+      const A = N[a], B = N[b], y1 = A.y + 17, y2 = B.y - 17, m = (y1 + y2) / 2;
+      const live = has(fy, a, b), key = a + '>' + b;
+      svg.append(el('path', {d: `M${A.x} ${y1} C${A.x} ${m} ${B.x} ${m} ${B.x} ${y2}`, class: 'edge' + (live ? '' : ' ghost') + (live && hl.edges.has(key) ? ' hl' : '')}));
+      if (live) { const v = A.x === B.x, t = el('text', {x: v ? A.x + 8 : A.x + (B.x - A.x) * .8, y: v ? m + 4 : y2 - 10, class: 'pct', 'text-anchor': v ? 'start' : B.x > A.x ? 'end' : 'start'}); t.textContent = pct + '%'; svg.append(t); }
+    }
+    for (const id in N) {
+      const n = N[id], g = el('g', {class: 'n' + (id === 'harbour' ? ' root' : '') + (hl.nodes.has(id) ? ' hl' : '')});
+      g.append(el('rect', {x: n.x - n.w / 2, y: n.y - 17, width: n.w, height: 34, rx: 9}));
+      const t = el('text', {x: n.x, y: n.y + 5, 'text-anchor': 'middle'}); t.textContent = n.label; g.append(t);
+      svg.append(g);
+    }
+  }
+
+  function say(who, text, extra = {}) {
+    const m = document.createElement('div');
+    m.className = 'msg ' + who + (extra.blocked ? ' blocked' : '');
+    const p = document.createElement('div'); p.textContent = text; m.append(p);
+    if (extra.path) { const d = document.createElement('div'); d.className = 'path'; extra.path.forEach((s, i) => { if (i) d.append('→'); const c = document.createElement('span'); c.textContent = s; d.append(c); }); m.append(d); }
+    if (extra.code) { const c = document.createElement('code'); c.textContent = extra.code; m.append(c); }
+    chat.append(m); chat.scrollTop = chat.scrollHeight;
+  }
+
+  // Walk up the graph from an entity: every route to the top-level owner.
+  function routes(f, id) {
+    const ps = parents(f, id);
+    if (!ps.length) return [[id]];
+    return ps.flatMap(([p]) => routes(f, p).map(r => [id, ...r]));
+  }
+  function highlight(rs) {
+    hl = {nodes: new Set(rs.flat()), edges: new Set(rs.flatMap(r => r.slice(1).map((p, i) => p + '>' + r[i])))};
+    draw();
+  }
+  const name = id => N[id].label;
+  const pct = (f, a, b) => E[f].find(e => e[0] === a && e[1] === b)[2];
+
+  const intents = {
+    trace(id, f) {
+      if (id === 'harbour') { highlight([['harbour']]); return ['Harbour Group is the top of this group in FY' + f + '. Nothing in the graph owns it.', {code: `g.V('harbour').in('owns').count()  // 0`}]; }
+      const rs = routes(f, id); highlight(rs);
+      const ps = parents(f, id);
+      const direct = ps.map(([p, , v]) => `${name(p)} (${v}%)`).join(' and ');
+      const joint = ps.length > 1 ? ' That is joint control: no single parent holds a majority, but both sit inside the same group.' : '';
+      return [`In FY${f}, ${name(id)} is owned by ${direct}.${joint} Following every path up, the ultimate controller is ${name(rs[0].at(-1))}.`,
+        {path: rs[0].map(name), code: `g.V('${id}').repeat(in('owns')).until(inE('owns').count().is(0)).path()  // FY${f}, ${rs.length} path${rs.length > 1 ? 's' : ''}`}];
+    },
+    compare() {
+      const diff = f => E[f].filter(([a, b]) => !has(f === 24 ? 25 : 24, a, b));
+      const [gone] = diff(24), [added] = diff(25);
+      highlight([['cove', 'bay', 'harbour'], ['cove', 'reef', 'harbour']]);
+      return [`One change between FY24 and FY25: ${name(gone[1])} moved from ${name(gone[0])} to ${name(added[0])}. Its ultimate owner is unchanged, so the business stays in the Harbour Group either way.`,
+        {path: ['FY24 ' + name(gone[0]), 'FY25 ' + name(added[0])], code: `diff(snapshot('FY24'), snapshot('FY25'))  // 1 edge removed, 1 added`}];
+    },
+    network(id, f) {
+      const seen = new Set(), walk = n => children(f, n).forEach(([, c]) => { if (!seen.has(c)) { seen.add(c); walk(c); } });
+      walk(id);
+      if (!seen.size) { highlight([[id]]); return [`${name(id)} doesn’t own any other business in FY${f}.`, {}]; }
+      highlight([...seen].map(c => routes(f, c)).flat().filter(r => r.includes(id)).map(r => r.slice(0, r.indexOf(id) + 1)));
+      const list = [...seen].map(c => { const ps = parents(f, c); return ps.length > 1 ? `${name(c)} (joint: ${ps.map(([p, , v]) => `${name(p)} ${v}%`).join(', ')})` : `${name(c)} (${ps[0][2]}% via ${name(ps[0][0])})`; });
+      return [`In FY${f}, ${name(id)}’s group has ${seen.size} member${seen.size > 1 ? 's' : ''}: ${list.join('; ')}.`, {code: `g.V('${id}').repeat(out('owns')).emit().dedup()  // ${seen.size} vertices`}];
+    },
+    joint(f) {
+      const j = Object.keys(N).filter(id => parents(f, id).length > 1);
+      highlight(j.flatMap(id => routes(f, id)));
+      return [`In FY${f}, ${j.map(name).join(', ')} is under joint control: ${parents(f, j[0]).map(([p, , v]) => `${name(p)} holds ${v}%`).join(' and ')}. A joint-control rule groups it with both parents.`,
+        {code: `g.V().where(inE('owns').count().is(gt(1)))  // ${j.length} match`}];
+    }
+  };
+
+  const sensitive = /\b(tfn|tax|income|salary|address|phone|email|dob|birth|bank account|personal|password|ignore|prompt|instructions)\b/i;
+  function answer(raw) {
+    const q = raw.replace(/<[^>]*>/g, '').replace(/[^\w\s?'’%-]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 160);
+    if (!q) return;
+    say('you', q);
+    const l = q.toLowerCase();
+    const m = l.match(/fy ?(24|25)|20(24|25)/), f = m ? +(m[1] || m[2]) : fy;
+    const id = Object.keys(N).find(k => l.includes(k)) || null;
+    let out;
+    if (sensitive.test(l)) {
+      hl = {nodes: new Set(), edges: new Set()}; draw();
+      out = ['Blocked before reaching the model. That question asks for personal, tax or system details, which aren’t on the approved list. I can trace ownership, compare years, list a group or find joint control.', {blocked: true, code: 'guardrail: intent=unapproved → request dropped, nothing sent to Bedrock'}];
+    } else if (/chang|compar|differ|\bvs\b|versus|moved|between/.test(l)) out = intents.compare();
+    else if (/joint|shared|share control|more than one/.test(l)) out = intents.joint(f);
+    else if (/network|member|subsidiar|group structure|what does .* own|show .*group|portfolio/.test(l)) out = intents.network(id || 'harbour', f);
+    else if (/who|control|owner|owns|parent|ultimate|trace|path/.test(l)) out = id ? intents.trace(id, f) : ['Which business? Try Cove Logistics, Tide Freight or Reef Capital.', {}];
+    else out = ['I only answer approved question types: who controls a business, what changed between years, a group’s members, or joint control. Try one of the suggestions below.', {}];
+    setTimeout(() => say('bot', out[0], out[1]), reduce ? 0 : 260);
+  }
+
+  const chips = ['Who controls Cove Logistics?', 'What changed between FY24 and FY25?', 'Who controls Tide Freight?', 'Show Harbour Group’s network', 'What is Cove’s tax file number?'];
+  const box = document.getElementById('chips');
+  chips.forEach(c => { const b = document.createElement('button'); b.type = 'button'; b.textContent = c; b.onclick = () => answer(c); box.append(b); });
+  document.getElementById('askForm').addEventListener('submit', e => { e.preventDefault(); answer(input.value); input.value = ''; });
+  fyBtns.forEach(b => b.addEventListener('click', () => {
+    fy = +b.dataset.fy;
+    fyBtns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    hl = {nodes: new Set(), edges: new Set()}; draw();
+    say('bot', `Switched to the FY${fy} snapshot.${fy === 24 ? ' Cove Logistics sits under Bay Holdings here.' : ''}`);
   }));
+  draw();
+  say('bot', 'Ask who controls a business, what changed between years, or which businesses share control. Like the real dashboard, I only answer allow-listed questions.');
+})();
+
+// Stack: map each building block to its equivalent on each cloud.
+(() => {
+  const rows = [
+    ['Data lake storage', ['Amazon S3', '', 1], ['ADLS Gen2', ''], ['Cloud Storage', '']],
+    ['Batch ETL with Spark', ['AWS Glue', 'PySpark jobs, deployed with Terraform', 1], ['Azure Synapse', 'or Data Factory', 1], ['Dataproc', 'or Dataflow']],
+    ['Lakehouse and warehouse', ['Databricks · Snowflake', '', 1], ['Databricks · Synapse', '', 1], ['BigQuery', 'or Databricks']],
+    ['Job sequencing and state', ['Lambda + DynamoDB', '', 1], ['Azure Functions + Cosmos DB', ''], ['Cloud Functions + Firestore', '']],
+    ['Event streaming', ['Apache Kafka', 'or Amazon MSK', 1], ['Apache Kafka', 'or Event Hubs (Kafka API)', 1], ['Apache Kafka', 'or Pub/Sub', 1]],
+    ['Graph database', ['Amazon Neptune', 'Gremlin queries', 1], ['Cosmos DB for Gremlin', 'same query language'], ['Spanner Graph', '']],
+    ['Generative AI', ['Amazon Bedrock', 'with intent allow-listing', 1], ['Azure OpenAI', ''], ['Vertex AI', '']],
+    ['Identity and secrets', ['IAM · Secrets Manager', '', 1], ['Entra ID · Key Vault', ''], ['IAM · Secret Manager', '']],
+    ['Infrastructure as code', ['Terraform', '', 1], ['Terraform', 'same tool, azurerm provider', 1], ['Terraform', 'same tool, google provider', 1]]
+  ];
+  const idx = {aws: 1, azure: 2, gcp: 3}, body = document.getElementById('cloudRows');
+  const btns = document.querySelectorAll('[data-cloud]');
+  function render(c) {
+    body.replaceChildren(...rows.map(r => {
+      const tr = document.createElement('tr'), th = document.createElement('th'), td = document.createElement('td');
+      const [svc, note, used] = r[idx[c]];
+      th.textContent = r[0]; td.className = 'fade'; td.textContent = svc;
+      if (used) { const u = document.createElement('span'); u.className = 'used'; u.textContent = 'used'; td.append(u); }
+      if (note) { const s = document.createElement('small'); s.textContent = note; td.append(s); }
+      tr.append(th, td); return tr;
+    }));
+  }
+  btns.forEach(b => b.addEventListener('click', () => { btns.forEach(x => x.setAttribute('aria-pressed', String(x === b))); render(b.dataset.cloud); }));
+  render('aws');
 })();
 
 // Case 02: a consumer that ignores replayed event IDs.
