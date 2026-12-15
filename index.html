@@ -1,63 +1,152 @@
 <!doctype html>
 <html lang="en-AU">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Deep Mehta — Data &amp; AI Engineering</title>
-    <link rel="stylesheet" href="styles.css">
-  </head>
-  <body>
-    <header>
-      <nav aria-label="Main">
-        <strong>dm.</strong>
-        <div>
-          <a href="#experience">Experience</a>
-          <a href="#projects">Projects</a>
-          <a href="https://www.linkedin.com/in/dpbeing/">LinkedIn ↗</a>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deep Mehta — Senior Data Engineer, Sydney</title>
+<meta name="description" content="Explore Deep Mehta’s work in graph analytics, real-time banking pipelines and applied AI at Revenue NSW and Westpac.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#131e38;--blue:#244ce1;--paper:#f9f9f5;--line:#cbd0da;--mute:#485670}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 'DM Sans',Arial,sans-serif}
+header,main,footer{width:min(1180px,90%);margin:auto}
+nav,nav div,footer,.links,.controls,.switch,summary,.counts{display:flex;align-items:center;justify-content:space-between;gap:18px}
+nav,footer{padding:22px 0;font-size:15px;font-weight:600}
+nav{border-bottom:1px solid var(--line)}
+nav strong{font-size:28px;letter-spacing:-2px}
+nav strong span,h1 span,.small,a:hover{color:var(--blue)}
+nav div{gap:clamp(12px,3vw,42px)}
+a{color:inherit;text-underline-offset:5px;font-weight:600}
+nav a,.button{text-decoration:none}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{line-height:1.05;letter-spacing:-.055em}
+h1{font-size:clamp(48px,7.3vw,100px);margin:18px 0 24px;letter-spacing:-.077em}
+h2{font-size:clamp(38px,5vw,68px);margin-bottom:34px}
+h3{font-size:clamp(27px,3vw,42px);line-height:1.12}
+.small,time,.mono{font:500 12px/1.5 'IBM Plex Mono',monospace;letter-spacing:.045em}
+.hero,.story{display:grid;grid-template-columns:1.04fr 1fr;align-items:center;gap:6%}
+.hero{padding:clamp(56px,7vw,106px) 0}
+.intro p{font-size:clamp(19px,1.7vw,24px);letter-spacing:-.025em;line-height:1.45;max-width:40ch}
+.links{margin-top:32px;justify-content:flex-start;gap:26px;font-size:15px}
+button,.button{font:600 15px 'DM Sans',Arial,sans-serif;background:var(--blue);color:white;border:0;border-radius:7px;padding:14px 19px;cursor:pointer}
+.button:hover,button:hover{background:#1736ac;color:white}
+:focus-visible{outline:3px solid #dc7400;outline-offset:4px}
+figure{background:#e8edff;border:1px solid #c7d2fa;border-radius:18px;overflow:hidden}
+.controls,figcaption{padding:18px 22px}
+.controls{gap:8px;flex-wrap:wrap}
+.controls strong{font-size:18px;letter-spacing:-.035em}
+.switch{gap:2px;padding:3px;border-radius:8px;background:#d4defc}
+.switch button{font-size:14px;padding:9px 13px;background:transparent;color:var(--ink)}
+.switch button[aria-pressed=true]{background:white;color:var(--blue);box-shadow:0 1px 4px #1a338621}
+.graph{background:radial-gradient(#a9baf1 .8px,transparent .9px) center/15px 15px;position:relative;height:268px}
+canvas{width:100%;height:100%;display:block}
+.node{position:absolute;transform:translate(-50%,-50%);border:1px solid #9cafe9;background:white;box-shadow:0 4px 10px #2643a415;border-radius:9px;padding:10px 14px;font-size:clamp(13px,1.15vw,16px);font-weight:600;white-space:nowrap}
+.root{top:12%;left:50%;background:var(--blue);color:white}
+.left,.right{top:50%}.left{left:25%}.right{left:75%}
+.leaf{top:88%;left:75%;transition:left .45s ease}
+.old .leaf{left:25%}
+figcaption{font-size:15px;min-height:108px;background:#ffffff85;border-top:1px solid #c7d2fa}
+figcaption .mono{display:block;margin-bottom:5px;color:var(--blue)}
+section,footer{border-top:1px solid var(--line)}
+section{padding:60px 0}
+.story{align-items:start;grid-template-columns:30% 1fr;gap:6%;padding:38px 0}
+.story+.story,details{border-top:1px solid var(--line)}
+.role strong{display:block;font-size:26px;letter-spacing:-.045em}
+.role time{display:block;margin-top:10px;color:var(--mute)}
+article p,details p{margin-top:16px;color:var(--mute)}
+article .small{display:block;margin-bottom:12px}
+.demo{margin-top:26px;background:#142346;color:white;border-radius:14px;padding:24px}
+.demo .mono{color:#bacdff}
+.counts{justify-content:flex-start;gap:12%;margin:20px 0}
+.counts b{display:block;font-size:36px;line-height:1.2}
+.demo button{background:#dbe6ff;color:#132756}
+.demo button:hover{background:white}
+.demo p{color:#e1eaff;font-size:15px}
+summary{padding:22px 0;cursor:pointer}
+summary:after{content:'+';font-size:24px}
+details[open] summary:after{content:'−'}
+summary time{margin-left:auto}
+details p{margin:0 0 28px;max-width:75ch}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:4%}
+.projects article{border-top:2px solid var(--ink);padding-top:20px}
+.projects h3{font-size:28px}
+.projects a{display:inline-block;margin-top:18px;color:var(--blue)}
+@media(max-width:850px){
+.hero,.story,.projects{grid-template-columns:1fr;gap:32px}
+h1{font-size:clamp(48px,13vw,90px)}
+.hero{padding:44px 0}.story{gap:22px}
+.intro p{max-width:50ch}
+section{padding:40px 0}
+summary{flex-wrap:wrap;gap:6px}summary time{order:3;width:100%}
+.controls,figcaption,.demo{padding:16px}
+nav,footer{font-size:13px}nav strong{font-size:23px}
+.node{padding:9px}.graph{height:238px}
+}
+@media(prefers-reduced-motion:reduce){.leaf{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Main">
+    <strong>dm<span>.</span></strong>
+    <div><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="https://www.linkedin.com/in/dpbeing/">LinkedIn ↗</a></div>
+  </nav>
+</header>
+<main>
+  <div class="hero">
+    <div class="intro">
+      <span class="small">SENIOR DATA ENGINEER · SYDNEY</span>
+      <h1>Deep Mehta<span>.</span></h1>
+      <p>I build data platforms that help auditors trace corporate ownership and bankers follow loan applications in real time. I lead delivery across AWS and Azure, working hands-on with Spark, Kafka, graph databases and generative AI.</p>
+      <div class="links"><a class="button" href="Deep_Mehta_Resume.pdf" download>Download résumé ↓</a><a href="https://github.com/databydeep">GitHub ↗</a></div>
+    </div>
+    <figure aria-label="Interactive ownership example">
+      <div class="controls">
+        <strong>Who owns Cove?</strong>
+        <div class="switch" role="group" aria-label="Financial year">
+          <button aria-pressed="false">FY24</button>
+          <button aria-pressed="true">FY25</button>
         </div>
-      </nav>
-    </header>
-    <main>
-      <div class="hero">
-        <div class="intro">
-          <span class="small">SENIOR DATA ENGINEER · SYDNEY</span>
-          <h1>Deep Mehta</h1>
-          <p>I design and build data platforms for banking and government. At Westpac, I built Kafka consumers that turn loan application events into analytics data. At Revenue NSW, I use Spark, graph modelling and generative AI to help auditors trace who owns a business and how that ownership has changed.</p>
-          <div class="links">
-            <a class="button" href="Deep_Mehta_Resume.pdf" download>Download resume ↓</a>
-            <a href="https://github.com/databydeep">GitHub ↗</a>
-          </div>
-        </div>
-        <aside aria-label="Engineering skills">
-          <div><strong>Data pipelines</strong><span>Python · SQL · Spark · Kafka</span></div>
-          <div><strong>Graph analytics</strong><span>Entity resolution · Amazon Neptune</span></div>
-          <div><strong>Applied AI</strong><span>LangGraph · Amazon Bedrock</span></div>
-        </aside>
       </div>
-      <section id="experience">
-        <h2>Experience</h2>
-        <details open>
-          <summary>
-            <strong>Revenue NSW · Senior Data Engineer</strong>
-            <time>Jul 2024 – Present</time>
-          </summary>
-          <article aria-labelledby="revenue-dashboard">
-            <span class="small">REVENUE NSW · SELECTED WORK</span>
-            <h3 id="revenue-dashboard">From 5–10 SQL queries to one business search dashboard</h3>
-            <p>I built a secure dashboard that lets auditors enter an ABN or ACN, trace corporate ownership and see which businesses joined a group between financial years.</p>
-            <p>LangGraph retrieves historical records and Amazon Neptune provides the ownership paths. I restricted requests to approved investigation tasks and sanitised them before sending them to Amazon Bedrock. The project targets an 80%+ reduction in investigation effort.</p>
-          </article>
-          <p>Built and maintained 200+ ETL jobs, and used Splink with PySpark to link records across source systems. Applied test-driven development to verify historical grouping rules.</p>
-        </details>
-        <details open>
-          <summary>
-            <strong>Cognizant · Solution Engineer, Big Data</strong>
-            <time>Jun 2021 – Feb 2024</time>
-          </summary>
-          <p>Led end-to-end design and delivery across 5+ Westpac data engineering initiatives, translating stakeholder priorities into production pipelines and near-real-time metrics while coordinating distributed delivery teams.</p>
-          <p><span class="small">WESTPAC · KAFKA · HBASE · DATA LAKE</span><br>Built the subscriber/consumer framework for a banker loan dashboard. Consumed customer login, application draft-save and submission events from Kafka topics; managed topic subscriptions, schema management, partitioning, delivery guarantees and recovery; persisted events to HBase and the data lake for analytics. Producer APIs were owned by another team.</p>
-          <p>Built reusable Python libraries that reduced repeat development work and contributed to a 20% reduction in project costs.</p>
-        </details>
+      <div class="graph" aria-hidden="true">
+        <canvas></canvas>
+        <span class="node root">Harbour Group</span>
+        <span class="node left">Bay Holdings</span>
+        <span class="node right">Reef Capital</span>
+        <span class="node leaf">Cove Logistics</span>
+      </div>
+      <figcaption><span class="mono">OWNERSHIP TRACE · FICTIONAL DATA</span><span id="trace" aria-live="polite">In FY25, Cove moved from Bay Holdings to Reef Capital. Harbour Group remained the ultimate owner.</span></figcaption>
+    </figure>
+  </div>
+  <section id="experience">
+    <h2>Engineering experience</h2>
+    <article class="story">
+      <div class="role"><strong>Revenue NSW</strong>Senior Data Engineer<time>Jul 2024 – Present</time></div>
+      <div>
+        <span class="small">REVENUE NSW · SELECTED WORK</span>
+        <h3 id="revenue-dashboard">From 5–10 SQL queries to one business search dashboard</h3>
+        <p>Auditors needed to establish who controlled a business at a particular point in time. I built a dashboard where they can enter an ABN or ACN, follow ownership paths and compare group membership across financial years.</p>
+        <p>I used PySpark and Splink to match records across systems, modelled ownership in Amazon Neptune and used LangGraph to retrieve historical records. I restricted AI requests to approved tasks and sanitised inputs before sending them to Amazon Bedrock.</p>
+        <p>The dashboard targets an 80% reduction in investigation effort. Across the platform, I built and maintained 200+ ETL jobs and used test-driven development to check historical grouping rules.</p>
+      </div>
+    </article>
+    <article class="story">
+      <div class="role"><strong>Cognizant</strong>Solution Engineer, Big Data<time>Jun 2021 – Feb 2024</time></div>
+      <div>
+        <span class="small">WESTPAC · KAFKA · HBASE · DATA LAKE</span>
+        <h3>Following a loan application from login to submission</h3>
+        <p>For Westpac’s banker dashboard, I built the consumer framework that processed customer logins, saved drafts and submissions. A separate team owned the producer APIs. I managed Kafka topic subscriptions, schemas, partitioning, delivery guarantees and recovery.</p>
+        <p>The framework wrote events to HBase in real time and fed the data lake for analytics. I led design and delivery across 5+ Westpac initiatives and built reusable Python libraries that helped cut project costs by 20%.</p>
+        <div class="demo">
+          <div class="mono">EVENT REPLAY · SIMULATED DATA</div>
+          <div class="counts"><span><b id="received">3</b>Events received</span><span><b id="unique">3</b>Unique events</span></div>
+          <button id="replay">Replay submission ↻</button>
+          <button id="reset" hidden>Reset</button>
+          <p id="status" aria-live="polite">Login, draft saved, application submitted. What happens if the submission arrives again?</p>
+        </div>
+      </div>
+    </article>
         <details>
           <summary>
             <strong>Infosys · Technology Analyst</strong>
@@ -100,5 +189,71 @@
       <span>Deep Mehta</span>
       <a href="https://www.linkedin.com/in/dpbeing/">Contact on LinkedIn ↗</a>
     </footer>
-  </body>
+  <script>
+const graph = document.querySelector('.graph');
+const canvas = graph.querySelector('canvas');
+const context = canvas.getContext('2d');
+const years = document.querySelectorAll('.switch button');
+function drawOwnership() {
+  const {width, height, left} = graph.getBoundingClientRect();
+  const scale = window.devicePixelRatio || 1;
+  canvas.width = width * scale;
+  canvas.height = height * scale;
+  context.scale(scale, scale);
+  const child = graph.querySelector('.leaf').getBoundingClientRect();
+  const childX = child.left - left + child.width / 2;
+  const parentX = width * (graph.classList.contains('old') ? .25 : .75);
+  function link(x, y, endX, endY, active) {
+    context.beginPath();
+    context.moveTo(x, y);
+    const middle = (y + endY) / 2;
+    context.bezierCurveTo(x, middle, endX, middle, endX, endY);
+    context.strokeStyle = active ? '#244ce1' : '#99abdb';
+    context.lineWidth = active ? 3 : 1.5;
+    context.stroke();
+  }
+  for (const x of [width * .25, width * .75]) {
+    link(width / 2, height * .12, x, height * .5, x === parentX);
+  }
+  link(parentX, height * .5, childX, height * .88, true);
+}
+new ResizeObserver(drawOwnership).observe(graph);
+let frame;
+years.forEach((button, index) => button.addEventListener('click', () => {
+  years.forEach(year => year.setAttribute('aria-pressed', String(year === button)));
+  graph.classList.toggle('old', index === 0);
+  document.querySelector('#trace').textContent = index === 0
+    ? 'In FY24, Bay Holdings owned Cove Logistics. Following the chain leads to Harbour Group. Select FY25 to see what changed.'
+    : 'In FY25, Cove moved from Bay Holdings to Reef Capital. Harbour Group remained the ultimate owner.';
+  cancelAnimationFrame(frame);
+  const until = performance.now() + 500;
+  function redraw(now) {
+    drawOwnership();
+    if (now < until) frame = requestAnimationFrame(redraw);
+  }
+  frame = requestAnimationFrame(redraw);
+}));
+const events = ['login-01', 'draft-02', 'submit-03'];
+const reset = document.querySelector('#reset');
+const message = document.querySelector('#status');
+const initial = message.textContent;
+function renderEvents() {
+  const unique = new Set(events).size;
+  document.querySelector('#received').textContent = events.length;
+  document.querySelector('#unique').textContent = unique;
+  reset.hidden = events.length === unique;
+  message.textContent = reset.hidden ? initial :
+    'Received ' + events.length + ' events. The ID submit-03 was already recorded, so the count stays at ' + unique + ' unique events and one submission.';
+}
+document.querySelector('#replay').addEventListener('click', () => {
+  events.push('submit-03');
+  renderEvents();
+});
+reset.addEventListener('click', () => {
+  events.length = 3;
+  renderEvents();
+  document.querySelector('#replay').focus();
+});
+</script>
+</body>
 </html>
