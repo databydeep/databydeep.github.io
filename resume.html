@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Deep Mehta Resume</title>
+<meta name="author" content="Deep Mehta">
+<meta name="description" content="Senior Data Engineer">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Source for Deep_Mehta_Resume.pdf. Print to A4 with no margins and background graphics on. */
+@page{size:A4;margin:14mm 15mm 13mm}
+*{box-sizing:border-box}
+body{margin:0;font:9.6pt/1.42 Inter,Arial,sans-serif;color:#1b1914}
+h1,h2,h3,p,ul{margin:0}
+.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #1b1914;padding-bottom:9pt}
+h1{font:600 25pt/1 Fraunces,Georgia,serif;letter-spacing:-.02em}
+.role{margin-top:5pt;font-weight:600;color:#c9461a;font-size:10.5pt}
+.contact{text-align:right;font-size:8.8pt;color:#4b463d;line-height:1.55}
+.contact a{color:inherit;text-decoration:none}
+h2{font-size:8.2pt;letter-spacing:.04em;text-transform:uppercase;color:#c9461a;margin:13pt 0 6pt;font-weight:700}
+.summary{font-size:9.8pt;color:#2b2822}
+.skills{display:grid;grid-template-columns:118pt 1fr;gap:2.5pt 10pt}
+.skills b{font-weight:600}
+.job{margin-bottom:9pt;break-inside:avoid-page}
+.job-head{display:flex;justify-content:space-between;align-items:baseline;gap:10pt}
+h3{font-size:10.4pt;font-weight:700}
+h3 span{font-weight:500;color:#4b463d}
+.when{font-size:8.8pt;color:#4b463d;white-space:nowrap}
+.sub{font-size:8.8pt;color:#4b463d;margin:1pt 0 3pt}
+ul{padding-left:12pt}
+li{margin:2.2pt 0}
+li::marker{color:#c9461a}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:4pt 18pt}
+</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>Deep Mehta</h1>
+    <div class="role">Senior Data Engineer · Graph analytics, streaming and applied AI on AWS</div>
+  </div>
+  <div class="contact">
+    Sydney, Australia<br>
+    <a href="https://www.linkedin.com/in/dpbeing/">linkedin.com/in/dpbeing</a><br>
+    <a href="https://databydeep.github.io">databydeep.github.io</a>
+  </div>
+</div>
+
+<h2>Profile</h2>
+<p class="summary">Senior Data Engineer with 11 years in government and banking. I build AWS data platforms, ownership graphs and guarded AI search that turn fragmented business records into evidence auditors can act on, and I have designed real-time Kafka pipelines for one of Australia’s largest banks.</p>
+
+<h2>Technical skills</h2>
+<div class="skills">
+  <b>Applied AI and graph</b><span>Amazon Bedrock, LangGraph, LLM tool calling, Amazon Neptune, Gremlin, Splink</span>
+  <b>Engineering</b><span>Python, SQL, PySpark, Spark Streaming, Kafka, Scala, REST, FastAPI, test-driven development</span>
+  <b>Cloud and delivery</b><span>AWS Glue, S3, Lambda, DynamoDB, IAM, Secrets Manager, Terraform, GitLab CI/CD, SonarQube, Azure Synapse, Databricks, Snowflake</span>
+</div>
+
+<h2>Experience</h2>
+<div class="job">
+  <div class="job-head"><h3>Senior Data Engineer <span>· Revenue NSW</span></h3><span class="when">Sydney · Jul 2024 – Present</span></div>
+  <ul>
+    <li>Built a secure generative AI search dashboard that turns one ABN or ACN lookup into a full ownership trace, replacing 5–10 manual SQL queries per investigation and targeting an 80%+ reduction in auditor effort.</li>
+    <li>Used LangGraph to retrieve seven financial years of grouping history in minutes, so auditors can explore a business’s network, trace ownership paths, ask follow-up questions in context and compare financial-year snapshots in one click.</li>
+    <li>Designed privacy-by-design controls that restrict the dashboard to allow-listed intents and sanitise every request before it reaches Amazon Bedrock.</li>
+    <li>Modelled ownership and control as a graph of ~712,000 nodes and 624,000 relationships in Amazon Neptune, powering a grouping engine auditors query with Gremlin.</li>
+    <li>Linked customer and account records across source systems with Splink and PySpark, and used TDD to verify the common-membership and joint-control grouping rules for each financial year.</li>
+    <li>Built and maintained 200+ ETL jobs feeding data lakes and warehouses, with Terraform for repeatable Glue deployments and Lambda and DynamoDB to sequence jobs and track execution.</li>
+  </ul>
+</div>
+<div class="job">
+  <div class="job-head"><h3>Solution Engineer, Big Data <span>· Cognizant Technology Australia</span></h3><span class="when">Sydney · Jun 2021 – Feb 2024</span></div>
+  <div class="sub">Client: Westpac</div>
+  <ul>
+    <li>Led end-to-end design and delivery of 5+ Westpac data engineering initiatives, turning stakeholder priorities into production pipelines and near-real-time metrics across distributed teams.</li>
+    <li>Built the Kafka consumer framework behind Westpac’s banker loan dashboard, streaming login, draft-save and submission events into HBase in real time and on to the data lake for analytics. Owned topic subscriptions, schemas, partitioning, delivery guarantees and recovery; producer APIs were owned by another team.</li>
+    <li>Built reusable Python libraries that cut repeat development work and contributed to a 20% reduction in project costs.</li>
+  </ul>
+</div>
+<div class="job">
+  <div class="job-head"><h3>Technology Analyst <span>· Infosys Technologies</span></h3><span class="when">Sydney · Aug 2018 – Jun 2021</span></div>
+  <div class="sub">Client: Westpac</div>
+  <ul>
+    <li>Led onshore delivery across two engineering locations, aligning Westpac stakeholders and offshore engineers on source-to-target rules.</li>
+    <li>Implemented Spark transformations in Python and Scala for the Unsecured Loans programme, which assessed customer eligibility for conditional limit offers.</li>
+  </ul>
+</div>
+<div class="job">
+  <div class="job-head"><h3>Senior Systems Engineer <span>· Infosys</span></h3><span class="when">Pune, India · Oct 2015 – Jul 2018</span></div>
+  <div class="sub">Client: HSBC</div>
+  <ul>
+    <li>Delivered an Oracle FCCM anti-money-laundering solution for suspicious-transaction monitoring and regulatory reporting across multiple markets.</li>
+    <li>Analysed customer, account and transaction data and consolidated payment feeds into one common format for consistent analysis across source systems.</li>
+  </ul>
+</div>
+
+<h2>Independent AI projects · 2026</h2>
+<div class="job">
+  <div class="job-head"><h3>CI Failure Investigator <span>· Python, GitHub Actions, PyTorch</span></h3><span class="when">databydeep.github.io/ci-investigator</span></div>
+  <ul><li>Groups failed CI steps across 387 captured jobs from pytest, pandas, DuckDB, Ruff and pip, linking each group to its original build evidence. Includes a held-out evaluation harness for a LoRA tool-routing experiment.</li></ul>
+</div>
+<div class="job">
+  <div class="job-head"><h3>NSW Rental Insights Copilot <span>· LLM tool calling, DuckDB</span></h3></div>
+  <ul><li>Three Python tools answer postcode comparisons, median rents and monthly trends from NSW bond data, with 322,307 lodgements prepared as 46,103 query-ready rows in DuckDB and Parquet.</li></ul>
+</div>
+<div class="job">
+  <div class="job-head"><h3>Sydney Rail Delay Agent <span>· GTFS real-time</span></h3></div>
+  <ul><li>Enriched 2,652 live stop updates with route and station names so the agent can flag train lines exceeding a user-set delay threshold.</li></ul>
+</div>
+<div class="job">
+  <div class="job-head"><h3>Customer Platform Microservices <span>· Design exercise</span></h3></div>
+  <ul><li>Designed secure registration, login and account APIs with JWT verification and Redis rate limits for a peak target of one million requests per hour.</li></ul>
+</div>
+
+<h2>Certifications and education</h2>
+<div class="two">
+  <span><b>AWS Certified Big Data – Specialty</b> · 2021</span>
+  <span><b>Databricks Generative AI Fundamentals</b> · 2025</span>
+  <span><b>BE, Computer Engineering</b> · Government Engineering College, 2009–2013</span>
+</div>
+</body>
+</html>

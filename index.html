@@ -3,362 +3,579 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Deep Mehta — Senior Data Engineer, Sydney</title>
-<meta name="description" content="Explore Deep Mehta’s work in graph analytics, real-time banking pipelines and applied AI at Revenue NSW and Westpac.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap">
+<title>Deep Mehta · Senior Data Engineer, Sydney</title>
+<meta name="description" content="Deep Mehta builds graph analytics, real-time streaming pipelines and guarded AI search for government auditors and banks. Revenue NSW, Westpac, HSBC.">
+<meta name="theme-color" content="#15130f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
 <style>
 *{box-sizing:border-box}
-:root{--ink:#131e38;--blue:#244ce1;--paper:#f9f9f5;--line:#cbd0da;--mute:#485670}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 'DM Sans',Arial,sans-serif}
-header,main,footer{width:min(1180px,90%);margin:auto}
-nav,nav div,footer,.links,.controls,.switch,summary,.counts{display:flex;align-items:center;justify-content:space-between;gap:18px}
-nav,footer{padding:22px 0;font-size:15px;font-weight:600}
-nav{border-bottom:1px solid var(--line)}
-nav strong{font-size:28px;letter-spacing:-2px}
-nav strong span,h1 span,.small,a:hover{color:var(--blue)}
-nav div{gap:clamp(12px,3vw,42px)}
-a{color:inherit;text-underline-offset:5px;font-weight:600}
-nav a,.button{text-decoration:none}
-h1,h2,h3,p,figure{margin:0}
-h1,h2,h3{line-height:1.05;letter-spacing:-.055em}
-h1{font-size:clamp(48px,7.3vw,100px);margin:18px 0 24px;letter-spacing:-.077em}
-h2{font-size:clamp(38px,5vw,68px);margin-bottom:34px}
-h3{font-size:clamp(27px,3vw,42px);line-height:1.12}
-.small,time,.mono{font:500 12px/1.5 'IBM Plex Mono',monospace;letter-spacing:.045em}
-.hero,.story{display:grid;grid-template-columns:1.04fr 1fr;align-items:center;gap:6%}
-.hero{padding:clamp(56px,7vw,106px) 0}
-.intro p{font-size:clamp(19px,1.7vw,24px);letter-spacing:-.025em;line-height:1.45;max-width:40ch}
-.links{margin-top:32px;justify-content:flex-start;gap:26px;font-size:15px}
-button,.button{font:600 15px 'DM Sans',Arial,sans-serif;background:var(--blue);color:white;border:0;border-radius:7px;padding:14px 19px;cursor:pointer}
-.button:hover,button:hover{background:#1736ac;color:white}
-:focus-visible{outline:3px solid #dc7400;outline-offset:4px}
-figure{background:#e8edff;border:1px solid #c7d2fa;border-radius:18px;overflow:hidden}
-.controls,figcaption{padding:18px 22px}
-.controls{gap:8px;flex-wrap:wrap}
-.controls strong{font-size:18px;letter-spacing:-.035em}
-.switch{gap:2px;padding:3px;border-radius:8px;background:#d4defc}
-.switch button{font-size:14px;padding:9px 13px;background:transparent;color:var(--ink)}
-.switch button[aria-pressed=true]{background:white;color:var(--blue);box-shadow:0 1px 4px #1a338621}
-.graph{background:radial-gradient(#a9baf1 .8px,transparent .9px) center/15px 15px;position:relative;height:268px}
-canvas{width:100%;height:100%;display:block}
-.node{position:absolute;transform:translate(-50%,-50%);border:1px solid #9cafe9;background:white;box-shadow:0 4px 10px #2643a415;border-radius:9px;padding:10px 14px;font-size:clamp(13px,1.15vw,16px);font-weight:600;white-space:nowrap}
-.root{top:12%;left:50%;background:var(--blue);color:white}
-.left,.right{top:50%}.left{left:25%}.right{left:75%}
-.leaf{top:88%;left:75%;transition:left .45s ease}
-.old .leaf{left:25%}
-figcaption{font-size:15px;min-height:108px;background:#ffffff85;border-top:1px solid #c7d2fa}
-figcaption .mono{display:block;margin-bottom:5px;color:var(--blue)}
-section,footer{border-top:1px solid var(--line)}
-section{padding:60px 0}
-.story{align-items:start;grid-template-columns:30% 1fr;gap:6%;padding:38px 0}
-.story+.story,details{border-top:1px solid var(--line)}
-.role strong{display:block;font-size:26px;letter-spacing:-.045em}
-.role time{display:block;margin-top:10px;color:var(--mute)}
-article p,details p{margin-top:16px;color:var(--mute)}
-article .small{display:block;margin-bottom:12px}
-.demo{margin-top:26px;background:#142346;color:white;border-radius:14px;padding:24px}
-.demo .mono{color:#bacdff}
-.counts{justify-content:flex-start;gap:12%;margin:20px 0}
-.counts b{display:block;font-size:36px;line-height:1.2}
-.demo button{background:#dbe6ff;color:#132756}
-.demo button:hover{background:white}
-.demo p{color:#e1eaff;font-size:15px}
-summary{padding:22px 0;cursor:pointer}
-summary:after{content:'+';font-size:24px}
-details[open] summary:after{content:'−'}
-summary time{margin-left:auto}
-details p{margin:0 0 28px;max-width:75ch}
-.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:4%}
-.projects article{border-top:2px solid var(--ink);padding-top:20px}
-.projects h3{font-size:28px}
-.projects a{display:inline-block;margin-top:18px;color:var(--blue)}
-@media(max-width:850px){
-.hero,.story,.projects{grid-template-columns:1fr;gap:32px}
-h1{font-size:clamp(48px,13vw,90px)}
-.hero{padding:44px 0}.story{gap:22px}
-.intro p{max-width:50ch}
-section{padding:40px 0}
-summary{flex-wrap:wrap;gap:6px}summary time{order:3;width:100%}
-.controls,figcaption,.demo{padding:16px}
-nav,footer{font-size:13px}nav strong{font-size:23px}
-.node{padding:9px}.graph{height:238px}
+[hidden]{display:none!important}
+:root{
+  --ink:#15130f;--paper:#f3efe6;--card:#fbf9f4;--line:#d9d2c3;--mute:#5f584c;
+  --signal:#e2531f;--moss:#2f6b55;--on-ink:#efe9dc;--on-ink-mute:#a9a192;
+  --wrap:min(1160px,90vw);
 }
-@media(prefers-reduced-motion:reduce){.leaf{transition:none}}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3,p,ul,figure{margin:0}
+ul{padding:0;list-style:none}
+.wrap{width:var(--wrap);margin:auto}
+.mono{font:500 12px/1.5 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+.serif{font-family:Fraunces,Georgia,serif;font-weight:400;font-style:italic;letter-spacing:-.02em}
+.skip{position:absolute;left:-999px;top:0;background:var(--signal);color:#fff;padding:10px 14px;z-index:9}
+.skip:focus{left:12px;top:12px}
+:focus-visible{outline:2px solid var(--signal);outline-offset:4px;border-radius:4px}
 
-:root{--ink:#102322;--paper:#f6f6ef;--blue:#006953;--line:#c9d2c9;--mute:#40534f;--night:#091917;--mint:#adf9d3}
-.mast{background:var(--night);color:var(--paper);overflow:hidden}
-nav{border-color:#ffffff2b}
-nav strong span,.mast .small,.mast a:hover{color:var(--mint)}
-.hero{position:relative;display:flex;min-height:clamp(480px,44vw,615px);padding:72px 0}
-.intro{width:56%;z-index:1;pointer-events:none}
-.intro a{pointer-events:auto}
-h1{font-size:clamp(68px,8.8vw,120px);font-weight:600;line-height:1.04;white-space:nowrap}
-h1 em,h2 em{font-family:Georgia,serif;font-weight:400;letter-spacing:-.07em}
-h1 em{color:var(--mint)}
-.intro p{max-width:39ch;color:#d2dfd9;font-size:clamp(19px,1.65vw,23px);line-height:1.48}
-.small,.mono{letter-spacing:.08em}
-.button,.demo button{background:var(--mint);color:var(--night);border-radius:30px;padding:15px 23px}
-.mast .button:hover,.demo button:hover{background:white;color:var(--night)}
-#sculpture{position:absolute;right:-6%;width:56%;height:100%;top:0;cursor:crosshair}
-#experience{border:0}
-h2{font-size:clamp(44px,5.5vw,76px);font-weight:600;margin-bottom:0}
-h2 em{color:var(--blue)}
-.story{grid-template-columns:1.1fr 1fr;align-items:center;gap:7%;padding:52px 0}
-.story h3{font-size:clamp(30px,3vw,42px);font-weight:600}
-.story .small{margin-bottom:18px}
-.story time{display:block;margin:6px 0 20px;color:var(--mute)}
-.story details{margin-top:20px}
-.story summary{font-size:15px;color:var(--blue);padding:12px 0;font-weight:600}
-.story details p{margin:0 0 16px}
-figure{background:#e3f0e6;border-color:#c7dacb}
-.graph{background:radial-gradient(#a1c5b9 .8px,transparent .9px) center/15px 15px}
-.switch{background:#caddd0}
-.node{border-color:#94bbab;box-shadow:0 4px 10px #183d2610}
-figcaption{border-color:#c7dacb}
-.demo{background:var(--night);padding:clamp(20px,3vw,40px);margin:0;border-radius:18px}
-.demo .mono,.counts b{color:var(--mint)}
-.counts{margin:30px 0}
-.counts b{font-size:56px;font-weight:500;letter-spacing:-.05em}
-.demo p{color:#d2dfd9}
-#reset{background:transparent;color:white;text-decoration:underline}
-.projects{margin-top:44px}
-@media(max-width:850px){
-.hero{flex-direction:column;align-items:start;padding:50px 0 0;gap:0}
-.intro{width:100%;pointer-events:auto}
-h1{font-size:clamp(48px,15vw,98px)}
-#sculpture{position:relative;width:100%;right:auto;height:clamp(235px,67vw,365px)}
-.story{grid-template-columns:1fr;gap:20px;padding:36px 0}
-.links{gap:18px;flex-wrap:wrap}
+/* ---------- masthead ---------- */
+.mast{background:var(--ink);color:var(--on-ink);position:relative;overflow:hidden}
+nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid #ffffff1c;position:relative;z-index:2}
+.logo{font:600 26px/1 Fraunces,Georgia,serif;letter-spacing:-.04em;text-decoration:none}
+.logo span{color:var(--signal)}
+nav ul{display:flex;gap:clamp(14px,2.6vw,34px);font-size:14px;font-weight:500}
+nav a{text-decoration:none;color:var(--on-ink-mute)}
+nav a:hover{color:var(--on-ink)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:4%;align-items:center;min-height:clamp(520px,64vh,680px);padding:56px 0 40px;position:relative;z-index:1}
+.eyebrow{color:var(--signal);display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 4px #e2531f33}
+h1{font:600 clamp(44px,6.2vw,86px)/1.02 Inter,sans-serif;letter-spacing:-.045em;margin:22px 0 26px}
+h1 .serif{color:var(--signal);font-weight:400;letter-spacing:-.03em}
+.lede{font-size:clamp(18px,1.6vw,21px);line-height:1.55;color:#cfc7b8;max-width:44ch}
+.lede b{color:var(--on-ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 15px Inter,sans-serif;text-decoration:none;border-radius:999px;padding:13px 22px;border:1px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn-primary{background:var(--signal);color:#fff}
+.btn-primary:hover{background:#ff6a34}
+.btn-ghost{border-color:#ffffff38;color:var(--on-ink);background:transparent}
+.btn-ghost:hover{border-color:var(--on-ink)}
+.sketch{position:relative;aspect-ratio:1/1;max-height:560px;width:100%}
+.sketch canvas{width:100%;height:100%;display:block}
+.sketch .mono{position:absolute;left:0;bottom:-6px;color:var(--on-ink-mute)}
+.sketch .mono b{color:var(--signal);font-weight:500}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #ffffff1c;position:relative;z-index:1}
+.metrics div{padding:26px 22px 34px 0}
+.metrics div+div{padding-left:22px;border-left:1px solid #ffffff1c}
+.metrics b{display:block;font:400 clamp(34px,3.6vw,50px)/1 Fraunces,Georgia,serif;letter-spacing:-.03em;color:var(--on-ink)}
+.metrics span{display:block;margin-top:10px;font-size:14px;line-height:1.45;color:var(--on-ink-mute);max-width:24ch}
+
+/* ---------- sections ---------- */
+section{padding:clamp(72px,9vw,120px) 0;border-top:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:200px 1fr;gap:4%;align-items:end;margin-bottom:clamp(40px,5vw,64px)}
+.sec-head .mono{color:var(--signal)}
+h2{font:600 clamp(38px,4.8vw,64px)/1.04 Inter,sans-serif;letter-spacing:-.045em}
+h2 .serif{color:var(--moss)}
+.sec-head p{color:var(--mute);max-width:60ch;margin-top:16px}
+
+/* case studies */
+.case{display:grid;grid-template-columns:1fr 1fr;gap:5%;padding:clamp(36px,4vw,56px) 0;border-top:1px solid var(--line)}
+.case:first-of-type{border-top:0;padding-top:0}
+.case-meta{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;color:var(--mute)}
+.case-meta .id{color:#fff;background:var(--ink);padding:3px 8px;border-radius:4px}
+h3{font:600 clamp(26px,2.6vw,36px)/1.15 Inter,sans-serif;letter-spacing:-.035em;margin:18px 0 14px}
+.case p{color:var(--mute)}
+.beats{margin-top:26px;display:grid;gap:18px}
+.beat{display:grid;grid-template-columns:88px 1fr;gap:14px;font-size:16px}
+.beat .mono{color:var(--ink);padding-top:3px}
+.beat ul{display:grid;gap:6px;color:var(--mute)}
+.beat li{padding-left:16px;position:relative}
+.beat li:before{content:'';position:absolute;left:0;top:.72em;width:7px;height:1.5px;background:var(--signal)}
+.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
+.outcomes div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.outcomes b{display:block;font:400 30px/1 Fraunces,Georgia,serif;letter-spacing:-.03em;color:var(--ink)}
+.outcomes span{display:block;margin-top:8px;font-size:13px;line-height:1.4;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:24px}
+.tags li{font:500 12px/1 'JetBrains Mono',monospace;padding:7px 10px;border:1px solid var(--line);border-radius:999px;color:var(--mute);background:var(--card)}
+
+/* demo panels */
+.panel{background:var(--ink);color:var(--on-ink);border-radius:20px;overflow:hidden;align-self:start;position:sticky;top:24px}
+.panel-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 22px;border-bottom:1px solid #ffffff1a}
+.panel-top strong{font-size:17px;letter-spacing:-.02em}
+.panel .mono{color:var(--on-ink-mute)}
+.seg{display:flex;padding:3px;border-radius:999px;background:#ffffff14}
+.seg button{font:600 13px Inter,sans-serif;border:0;background:transparent;color:var(--on-ink-mute);padding:8px 14px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--on-ink);color:var(--ink)}
+.graph{padding:10px 14px 0;background:radial-gradient(#ffffff1f .8px,transparent 1px) 0 0/16px 16px}
+.graph svg{width:100%;height:auto;display:block}
+.graph .edge{fill:none;stroke:#5b554a;stroke-width:1.5;transition:stroke .4s,stroke-width .4s,opacity .4s}
+.graph .edge.on{stroke:var(--signal);stroke-width:3}
+.graph .edge.off{stroke-dasharray:4 5;opacity:.55}
+.graph .n rect{fill:#2a2620;stroke:#4a443a;transition:fill .4s,stroke .4s}
+.graph .n text{fill:var(--on-ink);font:600 13px Inter,sans-serif}
+.graph .n.root rect{fill:var(--signal);stroke:var(--signal)}
+.graph .n.hot rect{stroke:var(--signal)}
+.panel-foot{padding:18px 22px 22px;font-size:15px;color:#d7cfbf;min-height:112px;border-top:1px solid #ffffff1a}
+.panel-foot .mono{display:block;margin-bottom:6px}
+.replay{padding:24px 22px}
+.stream{display:grid;gap:8px;align-content:start;min-height:154px}
+.ev{display:flex;justify-content:space-between;align-items:center;gap:12px;font:500 13px 'JetBrains Mono',monospace;padding:10px 12px;border-radius:8px;background:#ffffff0d;border:1px solid #ffffff14;animation:drop .35s ease}
+.ev em{font-style:normal;color:var(--on-ink-mute);text-align:right}
+.ev.dup{border-color:var(--signal);background:#e2531f1a}
+.ev.dup em{color:var(--signal)}
+@keyframes drop{from{opacity:0;transform:translateY(-6px)}}
+.tally{display:flex;gap:36px;margin:22px 0 18px}
+.tally b{display:block;font:400 46px/1 Fraunces,Georgia,serif;color:var(--on-ink)}
+.tally span{font-size:13px;color:var(--on-ink-mute)}
+.replay .actions{display:flex;gap:10px;flex-wrap:wrap}
+.replay .btn{padding:11px 18px}
+
+/* earlier roles */
+.earlier{margin-top:clamp(36px,4vw,56px);border-top:1px solid var(--line)}
+.earlier details{border-bottom:1px solid var(--line)}
+.earlier summary{list-style:none;display:grid;grid-template-columns:1fr auto 28px;gap:18px;align-items:baseline;padding:22px 0;cursor:pointer}
+.earlier summary::-webkit-details-marker{display:none}
+.earlier summary strong{font-size:20px;letter-spacing:-.02em}
+.earlier summary small{display:block;font-size:14px;color:var(--mute);font-weight:400;margin-top:2px}
+.earlier summary:after{content:'+';font-size:22px;color:var(--signal);text-align:right}
+.earlier details[open] summary:after{content:'−'}
+.earlier .mono{color:var(--mute)}
+.earlier p{color:var(--mute);max-width:72ch;padding:0 0 26px}
+
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.proj{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;transition:transform .25s,border-color .25s,box-shadow .25s,opacity .7s}
+.proj:hover{transform:translateY(-3px);border-color:#bfb59f;box-shadow:0 18px 40px -24px #15130f55}
+.proj .mono{color:var(--moss)}
+.proj h3{font-size:23px;margin:14px 0 10px}
+.proj p{color:var(--mute);font-size:15.5px}
+.proj .stat{margin-top:22px;padding-top:18px;border-top:1px dashed var(--line);display:flex;gap:12px;align-items:baseline}
+.proj .stat b{font:400 32px/1 Fraunces,Georgia,serif;letter-spacing:-.03em}
+.proj .stat span{font-size:13px;color:var(--mute);line-height:1.35}
+.proj .go{margin-top:auto;padding-top:22px;font-weight:600;font-size:15px;color:var(--signal);text-decoration:none}
+.proj .go:hover{text-decoration:underline;text-underline-offset:4px}
+.proj .go.muted{color:var(--mute);font:500 12px/1.5 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+
+/* stack */
+.stack{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stack div{border-top:2px solid var(--ink);padding-top:16px}
+.stack h3{font-size:17px;margin:0 0 14px;letter-spacing:-.01em}
+.stack ul{display:flex;flex-wrap:wrap;gap:6px}
+.stack li{font-size:14px;padding:6px 10px;border-radius:6px;background:var(--card);border:1px solid var(--line)}
+
+/* background */
+.tl{display:grid;grid-template-columns:200px 1fr;gap:4%;padding:24px 0;border-top:1px solid var(--line)}
+.tl .mono{color:var(--mute);padding-top:5px}
+.tl strong{font-size:20px;letter-spacing:-.02em}
+.tl p{color:var(--mute);margin-top:4px;font-size:15.5px}
+.creds{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.creds div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.creds .mono{color:var(--moss)}
+.creds strong{display:block;margin-top:8px;font-size:16px;line-height:1.4}
+
+/* contact */
+.contact{background:var(--ink);color:var(--on-ink);border:0}
+.contact .mono{color:var(--signal)}
+.contact h2{font-size:clamp(40px,6vw,84px);max-width:16ch;margin-top:20px}
+.contact h2 .serif{color:var(--signal)}
+.contact p{color:var(--on-ink-mute);max-width:52ch;margin-top:22px;font-size:18px}
+footer{background:var(--ink);color:var(--on-ink-mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;padding:26px 0;border-top:1px solid #ffffff1c}
+footer a{text-decoration:none}
+footer a:hover{color:var(--on-ink)}
+
+/* reveal */
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+
+@media(max-width:960px){
+  .hero{grid-template-columns:1fr;min-height:0;padding-top:40px}
+  .sketch{max-width:460px;justify-self:center;aspect-ratio:4/3}
+  .metrics{grid-template-columns:repeat(2,1fr)}
+  .metrics div:nth-child(3){padding-left:0;border-left:0}
+  .metrics div:nth-child(n+3){border-top:1px solid #ffffff1c}
+  .case{grid-template-columns:1fr;gap:34px}
+  .panel{position:static}
+  .projects{grid-template-columns:1fr}
+  .stack{grid-template-columns:repeat(2,1fr)}
+  .sec-head,.tl{grid-template-columns:1fr;gap:10px}
+  .creds{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  body{font-size:16px}
+  nav ul li.opt{display:none}
+  .outcomes{grid-template-columns:1fr}
+  .beat{grid-template-columns:1fr;gap:6px}
+  .stack{grid-template-columns:1fr}
+  .earlier summary{grid-template-columns:1fr 24px}
+  .earlier summary .mono{grid-column:1;grid-row:2}
+  footer .wrap{flex-direction:column}
 }
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<div class="mast">
-<header>
-  <nav aria-label="Main">
-    <strong>dm<span>.</span></strong>
-    <div><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="https://www.linkedin.com/in/dpbeing/">LinkedIn ↗</a></div>
-  </nav>
-</header>
+<a class="skip" href="#work">Skip to content</a>
 
-<div style="width:min(1180px,90%);margin:auto">
-  <div class="hero">
-    <div class="intro">
-      <span class="small">SENIOR DATA ENGINEER · SYDNEY</span>
-      <h1>Deep <em>Mehta</em></h1>
-      <p>I build streaming pipelines for banks and AI tools for government auditors. My work spans Kafka, Spark and graph databases, from platform design to production on AWS and Azure.</p>
-      <div class="links"><a class="button" href="#experience">Explore my work ↓</a><a href="Deep_Mehta_Resume.pdf" download>Résumé ↓</a><a href="https://github.com/databydeep">GitHub ↗</a></div>
+<div class="mast" id="top">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="logo" href="#top" aria-label="Deep Mehta, back to top">dm<span>.</span></a>
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li class="opt"><a href="#stack">Stack</a></li>
+        <li class="opt"><a href="#background">Background</a></li>
+        <li><a href="Deep_Mehta_Resume.pdf">Résumé</a></li>
+      </ul>
+    </nav>
+
+    <header class="hero">
+      <div>
+        <span class="eyebrow mono">Senior Data Engineer · Sydney</span>
+        <h1>I turn scattered records into <span class="serif">evidence.</span></h1>
+        <p class="lede">I’m Deep Mehta. For over a decade I’ve built data platforms for <b>government and banking</b>: graph-based ownership tracing and guarded AI search for auditors at Revenue NSW, and real-time Kafka pipelines for Westpac.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#work">See the work ↓</a>
+          <a class="btn btn-ghost" href="Deep_Mehta_Resume.pdf" download>Résumé PDF</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/dpbeing/">LinkedIn ↗</a>
+        </div>
+      </div>
+      <div class="sketch" aria-hidden="true">
+        <canvas id="sketch"></canvas>
+        <span class="mono">Entity resolution · <b id="phase">matching</b></span>
+      </div>
+    </header>
+
+    <div class="metrics">
+      <div><b>11 yrs</b><span>building data systems for banks and government</span></div>
+      <div><b>712K</b><span>graph nodes modelled for ownership and control tracing</span></div>
+      <div><b>200+</b><span>production ETL jobs built and maintained on AWS</span></div>
+      <div><b>80%</b><span>targeted cut in auditor investigation effort</span></div>
     </div>
-    <canvas id="sculpture" aria-hidden="true"></canvas>
   </div>
 </div>
-</div>
+
 <main>
-  <section id="experience">
-    <h2>Selected <em>work</em></h2>
-    <article class="story">
-      <div>
-        <span class="small">REVENUE NSW · SENIOR DATA ENGINEER</span>
-        <time>Jul 2024 – Present</time>
-        <h3 id="revenue-dashboard">From 5–10 SQL queries to one business search dashboard</h3>
-        <p>Who controlled a business last year? I built a secure dashboard that lets auditors enter an ABN or ACN, follow ownership paths and compare financial years. The project targets an 80% reduction in investigation effort.</p>
-        <details><summary>How I built the search</summary>
-          <p>I matched records with PySpark and Splink, modelled ownership in Amazon Neptune and used LangGraph to retrieve historical records. I restricted AI requests to approved tasks and sanitised inputs before sending them to Amazon Bedrock.</p>
-          <p>Across the platform, I built and maintained 200+ ETL jobs and used test-driven development to verify historical grouping rules.</p>
-        </details>
-      </div>
-      <figure aria-label="Interactive ownership example">
-      <div class="controls">
-        <strong>Who owns Cove?</strong>
-        <div class="switch" role="group" aria-label="Financial year">
-          <button aria-pressed="false">FY24</button>
-          <button aria-pressed="true">FY25</button>
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="mono">01 / Selected work</span>
+        <div>
+          <h2>Systems that answer <span class="serif">hard questions</span></h2>
+          <p>Two production systems, each paired with a small interactive model of the idea at its core. Both demos use fictional data.</p>
         </div>
       </div>
-      <div class="graph" aria-hidden="true">
-        <canvas></canvas>
-        <span class="node root">Harbour Group</span>
-        <span class="node left">Bay Holdings</span>
-        <span class="node right">Reef Capital</span>
-        <span class="node leaf">Cove Logistics</span>
-      </div>
-      <figcaption><span class="mono">OWNERSHIP TRACE · FICTIONAL DATA</span><span id="trace" aria-live="polite">In FY25, Cove moved from Bay Holdings to Reef Capital. Harbour Group remained the ultimate owner.</span></figcaption>
-    </figure>
-    </article>
-    <article class="story">
-      <div>
-        <span class="small">WESTPAC VIA COGNIZANT · SOLUTION ENGINEER, BIG DATA</span>
-        <time>Jun 2021 – Feb 2024</time>
-        <h3>Tracking a loan application from login to submission</h3>
-        <p>I built the Kafka consumer framework behind Westpac’s banker dashboard. It captured logins, saved drafts and submissions, wrote events to HBase in real time and sent them to the data lake for analytics.</p>
-        <details><summary>Inside the streaming pipeline</summary>
-          <p>Another team managed the producer APIs. I handled topic subscriptions, schemas, partitioning, delivery guarantees and recovery on the consumer side.</p>
-          <p>I led design and delivery across 5+ Westpac initiatives and built reusable Python libraries that contributed to a 20% reduction in project costs.</p>
-        </details>
-      </div>
-      <div class="demo">
-          <div class="mono">EVENT REPLAY · SIMULATED DATA</div>
-          <div class="counts"><span><b id="received">3</b>Events received</span><span><b id="unique">3</b>Unique events</span></div>
-          <button id="replay">Replay submission ↻</button>
-          <button id="reset" hidden>Reset</button>
-          <p id="status" aria-live="polite">Login, draft saved, application submitted. What happens if the submission arrives again?</p>
+
+      <article class="case reveal">
+        <div>
+          <div class="case-meta mono"><span class="id">C/01</span><span>Revenue NSW</span><span>Jul 2024 – present</span></div>
+          <h3>Tracing who really controls a business, in a single search</h3>
+          <p>Auditors investigating corporate groups had to stitch ownership history together by hand, one SQL query at a time. I built a secure search dashboard that does the joins and the graph tracing for them.</p>
+          <div class="beats">
+            <div class="beat"><span class="mono">The gap</span><ul><li>Ownership and control records were spread across source systems with no shared customer key.</li><li>Answering “who controlled this business last year?” took several manual queries per investigation.</li></ul></div>
+            <div class="beat"><span class="mono">What I built</span><ul><li>Entity matching across sources with PySpark and Splink.</li><li>An ownership graph in Amazon Neptune, traversed with Gremlin.</li><li>LangGraph retrieval over seven financial years, with follow-up questions in context.</li><li>Privacy by design: allow-listed intents and sanitised inputs before anything reaches Amazon Bedrock.</li></ul></div>
+          </div>
+          <div class="outcomes">
+            <div><b>1</b><span>ABN or ACN search in place of a stack of manual queries</span></div>
+            <div><b>624K</b><span>ownership relationships across 712K nodes</span></div>
+            <div><b>7 FY</b><span>of grouping history retrieved in minutes</span></div>
+          </div>
+          <ul class="tags"><li>PySpark</li><li>Splink</li><li>Amazon Neptune</li><li>Gremlin</li><li>LangGraph</li><li>Bedrock</li><li>Terraform</li><li>TDD</li></ul>
         </div>
 
-    </article>
-        <details>
-          <summary>
-            <strong>Infosys · Technology Analyst</strong>
-            <time>Aug 2018 – Jun 2021</time>
-          </summary>
-          <p>Led onshore delivery across two engineering locations, aligning Westpac stakeholders and offshore engineers on source-to-target rules. Implemented Spark transformations in Python and Scala for business analytics. Contributed to the Unsecured Loans programme assessing eligibility for conditional limit offers.</p>
-        </details>
-        <details>
-          <summary>
-            <strong>Infosys · Senior Systems Engineer</strong>
-            <time>Oct 2015 – Jul 2018</time>
-          </summary>
-          <p>Delivered anti-money-laundering technology for HSBC Correspondent Banking, supporting suspicious-transaction monitoring and regulatory reporting across markets.</p>
-        </details>
-      </section>
-      <section id="projects">
-        <h2>Independent <em>projects</em></h2>
-        <div class="projects">
-          <article>
-            <span class="small">PYTHON · GITHUB ACTIONS · PYTORCH · HUGGING FACE</span>
-            <h3>CI Failure Investigator</h3>
-            <p>Groups CI failures into actionable patterns and links each result to its original build evidence. Includes an evaluation harness for comparing model changes against held-out routing questions.</p>
-            <a href="ci-investigator/">Investigate a failed build ↗</a>
-          </article>
-          <article>
-            <span class="small">LLM TOOL CALLING · DUCKDB</span>
-            <h3>NSW rental insights</h3>
-            <p>Explore postcode-level rent trends with a tool-calling agent and DuckDB.</p>
-            <a href="https://nsw-open-data-agent.streamlit.app/">Try the rental agent ↗</a>
-          </article>
-          <article>
-            <span class="small">REAL-TIME DATA · GTFS</span>
-            <h3>Sydney rail delays</h3>
-            <p>The agent joins live trip updates with station and route names to answer which lines are running late.</p>
-          </article>
-        </div>
-      </section>
-    </main>
-    <footer>
-      <span>Deep Mehta</span>
-      <a href="https://www.linkedin.com/in/dpbeing/">Contact on LinkedIn ↗</a>
-    </footer>
-  <script>
-// Project cross-sections of a trefoil onto the canvas, back to front.
-const sculpture = document.querySelector('#sculpture');
-const pen = sculpture.getContext('2d');
-const turn = Math.PI * 2;
-let angle = 0;
-function project(t) {
-  const x = Math.sin(t) + 2 * Math.sin(2*t);
-  const y = Math.cos(t) - 2 * Math.cos(2*t);
-  const z = -Math.sin(3*t);
-  return [x*Math.cos(angle) + z*Math.sin(angle), y, z*Math.cos(angle) - x*Math.sin(angle)];
-}
-function drawKnot() {
-  const {width, height} = sculpture.getBoundingClientRect();
-  const ratio = Math.min(devicePixelRatio, 2);
-  sculpture.width = width * ratio;
-  sculpture.height = height * ratio;
-  const unit = Math.min(width/7.9, height/7.35) * ratio;
-  pen.setTransform(unit,0,0,unit,width*ratio/2,height*ratio*.54);
-  pen.rotate(-.22);
-  const rings = Array.from({length:240}, (_,i) => {
-    const t = i * turn / 240;
-    const [x,y,z] = project(t);
-    const [dx,dy,dz] = project(t+.001).map((v,j) => v-[x,y,z][j]);
-    return {x,y,z,rotation:Math.atan2(dy,dx), tilt:Math.abs(dz)/Math.hypot(dx,dy,dz)};
-  });
-  pen.lineWidth = 1.25 * ratio / unit;
-  pen.fillStyle = '#091917';
-  for (const ring of rings.sort((a,b) => a.z-b.z)) {
-    pen.beginPath();
-    pen.ellipse(ring.x,ring.y,.73*ring.tilt,.73,ring.rotation,0,turn);
-    pen.fill();
-    pen.strokeStyle = 'hsl(' + (169+ring.x*12) + ' 82% ' + (64+ring.z*13) + '%)';
-    pen.stroke();
-  }
-}
-new ResizeObserver(drawKnot).observe(sculpture);
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  sculpture.addEventListener('pointermove', event => {
-    angle = (event.offsetX/sculpture.clientWidth-.5)*.88;
-    drawKnot();
-  });
-  sculpture.addEventListener('pointerleave', () => {
-    angle = 0;
-    drawKnot();
-  });
-}
+        <figure class="panel" aria-label="Interactive ownership trace">
+          <div class="panel-top">
+            <strong>Who owns Cove Logistics?</strong>
+            <div class="seg" role="group" aria-label="Financial year">
+              <button type="button" data-fy="24" aria-pressed="false">FY24</button>
+              <button type="button" data-fy="25" aria-pressed="true">FY25</button>
+            </div>
+          </div>
+          <div class="graph" aria-hidden="true">
+            <svg viewBox="0 0 420 250">
+              <path class="edge" id="e-bay" d="M210 46 C210 86 105 76 105 116"/>
+              <path class="edge on" id="e-reef" d="M210 46 C210 86 315 76 315 116"/>
+              <path class="edge off" id="e-bay-cove" d="M105 136 C105 176 210 166 210 204"/>
+              <path class="edge on" id="e-reef-cove" d="M315 136 C315 176 210 166 210 204"/>
+              <g class="n root"><rect x="148" y="16" width="124" height="34" rx="9"/><text x="210" y="38" text-anchor="middle">Harbour Group</text></g>
+              <g class="n" id="n-bay"><rect x="50" y="110" width="110" height="34" rx="9"/><text x="105" y="132" text-anchor="middle">Bay Holdings</text></g>
+              <g class="n hot" id="n-reef"><rect x="260" y="110" width="110" height="34" rx="9"/><text x="315" y="132" text-anchor="middle">Reef Capital</text></g>
+              <g class="n hot"><rect x="146" y="200" width="128" height="34" rx="9"/><text x="210" y="222" text-anchor="middle">Cove Logistics</text></g>
+            </svg>
+          </div>
+          <figcaption class="panel-foot"><span class="mono">Ownership trace · fictional data</span><span id="trace" aria-live="polite">In FY25, Cove moved from Bay Holdings to Reef Capital. Follow the new path up and Harbour Group is still the ultimate owner.</span></figcaption>
+        </figure>
+      </article>
 
-const graph = document.querySelector('.graph');
-const canvas = graph.querySelector('canvas');
-const context = canvas.getContext('2d');
-const years = document.querySelectorAll('.switch button');
-function drawOwnership() {
-  const {width, height, left} = graph.getBoundingClientRect();
-  const scale = window.devicePixelRatio || 1;
-  canvas.width = width * scale;
-  canvas.height = height * scale;
-  context.scale(scale, scale);
-  const child = graph.querySelector('.leaf').getBoundingClientRect();
-  const childX = child.left - left + child.width / 2;
-  const parentX = width * (graph.classList.contains('old') ? .25 : .75);
-  function link(x, y, endX, endY, active) {
-    context.beginPath();
-    context.moveTo(x, y);
-    const middle = (y + endY) / 2;
-    context.bezierCurveTo(x, middle, endX, middle, endX, endY);
-    context.strokeStyle = active ? '#006953' : '#94bbab';
-    context.lineWidth = active ? 3 : 1.5;
-    context.stroke();
+      <article class="case reveal">
+        <div>
+          <div class="case-meta mono"><span class="id">C/02</span><span>Westpac via Cognizant</span><span>Jun 2021 – Feb 2024</span></div>
+          <h3>Streaming every step of a loan application into a live banker dashboard</h3>
+          <p>Bankers needed to see where a customer was in a loan application as it happened, from login to draft to submission. I built the Kafka consumer framework that made those events reliable, queryable and ready for analytics.</p>
+          <div class="beats">
+            <div class="beat"><span class="mono">The gap</span><ul><li>Journey events came from producer APIs owned by another team, so the consumer had to absorb retries and replays.</li><li>The dashboard and the data lake needed the same events, in real time and without double counting.</li></ul></div>
+            <div class="beat"><span class="mono">What I built</span><ul><li>The consumer side end to end: topic subscriptions, schemas, partitioning, delivery guarantees and recovery.</li><li>Real-time writes to HBase for the dashboard, with the same events landed in the data lake.</li><li>Reusable Python libraries that cut repeat development work across projects.</li></ul></div>
+          </div>
+          <div class="outcomes">
+            <div><b>5+</b><span>Westpac data initiatives led from design to delivery</span></div>
+            <div><b>20%</b><span>reduction in project costs, helped by shared libraries</span></div>
+            <div><b>2</b><span>destinations from one stream: HBase and the data lake</span></div>
+          </div>
+          <ul class="tags"><li>Kafka</li><li>Spark Streaming</li><li>HBase</li><li>Python</li><li>Scala</li><li>Data lake</li></ul>
+        </div>
+
+        <figure class="panel" aria-label="Interactive event replay">
+          <div class="panel-top">
+            <strong>What if a submission arrives twice?</strong>
+            <span class="mono">Event replay · simulated</span>
+          </div>
+          <div class="replay">
+            <div class="stream" id="stream" aria-hidden="true"></div>
+            <div class="tally"><div><b id="received">3</b><span>events received</span></div><div><b id="unique">3</b><span>unique events stored</span></div></div>
+            <div class="actions">
+              <button type="button" class="btn btn-primary" id="replayBtn">Replay submission ↻</button>
+              <button type="button" class="btn btn-ghost" id="resetBtn" hidden>Reset</button>
+            </div>
+          </div>
+          <figcaption class="panel-foot"><span class="mono">Consumer log</span><span id="status" aria-live="polite">Login, draft saved, application submitted. Replay the submission to see how the consumer handles a duplicate.</span></figcaption>
+        </figure>
+      </article>
+
+      <div class="earlier reveal">
+        <details>
+          <summary><span><strong>Technology Analyst, Infosys</strong><small>Client: Westpac · Sydney</small></span><span class="mono">Aug 2018 – Jun 2021</span></summary>
+          <p>Led onshore delivery across two engineering locations, keeping Westpac stakeholders and offshore engineers aligned on source-to-target rules. Implemented Spark transformations in Python and Scala for business analytics, and contributed to the Unsecured Loans programme that assessed customer eligibility for conditional limit offers.</p>
+        </details>
+        <details>
+          <summary><span><strong>Senior Systems Engineer, Infosys</strong><small>Client: HSBC · Pune</small></span><span class="mono">Oct 2015 – Jul 2018</span></summary>
+          <p>Delivered an Oracle FCCM anti-money-laundering solution for HSBC Correspondent Banking, covering suspicious-transaction monitoring and regulatory reporting across markets. Analysed customer, account and transaction data and consolidated payment feeds into one common format.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="mono">02 / Independent projects</span>
+        <div>
+          <h2>Built on <span class="serif">my own time</span></h2>
+          <p>Small, honest experiments with agents and public data. Each one says what it measured and what it didn’t.</p>
+        </div>
+      </div>
+      <div class="projects">
+        <article class="proj reveal">
+          <span class="mono">Python · GitHub Actions · PyTorch</span>
+          <h3>CI Failure Investigator</h3>
+          <p>Turns a wall of red CI jobs into a short list of places to start reading. It groups failed steps, links each one to its original build log and flags runs that fail with no evidence. Includes a LoRA tool-routing experiment, with its weaker results reported as they are.</p>
+          <div class="stat"><b>387</b><span>jobs captured across pytest, pandas, DuckDB, Ruff and pip</span></div>
+          <a class="go" href="ci-investigator/">Investigate a failed build →</a>
+        </article>
+        <article class="proj reveal">
+          <span class="mono">LLM tool calling · DuckDB</span>
+          <h3>NSW Rental Insights Copilot</h3>
+          <p>Ask about rents in any NSW postcode and get an answer calculated from bond lodgement data, not generated text. Three Python tools handle postcode comparisons, median rents and monthly trends.</p>
+          <div class="stat"><b>322K</b><span>bond lodgements shaped into 46K query-ready rows</span></div>
+          <a class="go" href="https://nsw-open-data-agent.streamlit.app/">Try the rental copilot →</a>
+        </article>
+        <article class="proj reveal">
+          <span class="mono">Real-time data · GTFS</span>
+          <h3>Sydney Rail Delay Agent</h3>
+          <p>Which train lines are running late right now? The agent joins live GTFS trip updates with route and station names, then flags any line over the delay threshold you choose.</p>
+          <div class="stat"><b>2,652</b><span>stop updates enriched in a single sample run</span></div>
+          <span class="go muted">Independent project · 2026</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="mono">03 / Stack</span>
+        <div><h2>Tools I reach for</h2></div>
+      </div>
+      <div class="stack reveal">
+        <div><h3>Applied AI and graph</h3><ul><li>Amazon Bedrock</li><li>LangGraph</li><li>LLM tool calling</li><li>Amazon Neptune</li><li>Gremlin</li><li>Splink</li></ul></div>
+        <div><h3>Engineering</h3><ul><li>Python</li><li>SQL</li><li>PySpark</li><li>Spark Streaming</li><li>Scala</li><li>Kafka</li><li>FastAPI</li><li>TDD</li></ul></div>
+        <div><h3>AWS</h3><ul><li>Glue</li><li>S3</li><li>Lambda</li><li>DynamoDB</li><li>IAM</li><li>Secrets Manager</li></ul></div>
+        <div><h3>Platforms and delivery</h3><ul><li>Terraform</li><li>GitLab CI/CD</li><li>SonarQube</li><li>Databricks</li><li>Snowflake</li><li>Azure Synapse</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="background">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="mono">04 / Background</span>
+        <div><h2>From AML in Pune to <span class="serif">AI in Sydney</span></h2></div>
+      </div>
+      <div class="reveal">
+        <div class="tl"><span class="mono">2024 – now</span><div><strong>Senior Data Engineer · Revenue NSW</strong><p>Graph ownership tracing, guarded AI search and 200+ ETL jobs on AWS.</p></div></div>
+        <div class="tl"><span class="mono">2021 – 2024</span><div><strong>Solution Engineer, Big Data · Cognizant for Westpac</strong><p>Kafka consumer framework for the banker loan dashboard; led 5+ data initiatives.</p></div></div>
+        <div class="tl"><span class="mono">2018 – 2021</span><div><strong>Technology Analyst · Infosys for Westpac</strong><p>Onshore delivery lead; Spark transformations for the Unsecured Loans programme.</p></div></div>
+        <div class="tl"><span class="mono">2015 – 2018</span><div><strong>Senior Systems Engineer · Infosys for HSBC</strong><p>Anti-money-laundering monitoring and regulatory reporting for Correspondent Banking.</p></div></div>
+      </div>
+      <div class="creds reveal">
+        <div><span class="mono">Certification · 2021</span><strong>AWS Certified Big Data – Specialty</strong></div>
+        <div><span class="mono">Certification · 2025</span><strong>Databricks Generative AI Fundamentals</strong></div>
+        <div><span class="mono">Education · 2009–2013</span><strong>BE, Computer Engineering<br>Government Engineering College</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <span class="mono">05 / Contact</span>
+      <h2>Have messy data and a question it <span class="serif">should</span> answer?</h2>
+      <p>I’m happy to talk about data platforms, graph analytics or putting AI in front of sensitive data safely.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://www.linkedin.com/in/dpbeing/">Message me on LinkedIn ↗</a>
+        <a class="btn btn-ghost" href="https://github.com/databydeep">GitHub ↗</a>
+        <a class="btn btn-ghost" href="Deep_Mehta_Resume.pdf" download>Résumé PDF</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Deep Mehta · Sydney, Australia</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Hero sketch: scattered records drift, then resolve into linked entities.
+(() => {
+  const cv = document.getElementById('sketch');
+  const ctx = cv.getContext('2d');
+  const phase = document.getElementById('phase');
+  const K = 6, N = 54;
+  let W = 0, H = 0, pts = [], hubs = [];
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  function layout() {
+    const r = cv.getBoundingClientRect();
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = r.width; H = r.height;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const R = Math.min(W, H) * 0.32;
+    hubs = Array.from({length: K}, (_, i) => {
+      const a = i / K * Math.PI * 2 - Math.PI / 2;
+      return {x: W / 2 + Math.cos(a) * R, y: H / 2 + Math.sin(a) * R};
+    });
+    pts = Array.from({length: N}, (_, i) => {
+      const a = rnd(0, Math.PI * 2), d = rnd(14, Math.min(W, H) * 0.09);
+      return {k: i % K, sx: rnd(W * .06, W * .94), sy: rnd(H * .06, H * .94), ox: Math.cos(a) * d, oy: Math.sin(a) * d, w: rnd(0, 6.28)};
+    });
   }
-  for (const x of [width * .25, width * .75]) {
-    link(width / 2, height * .12, x, height * .5, x === parentX);
+  function frame(now) {
+    const t = (now % 9000) / 9000;
+    // scattered, then resolve, hold, release
+    let m = t < .15 ? 0 : t < .45 ? ease((t - .15) / .3) : t < .8 ? 1 : 1 - ease((t - .8) / .2);
+    if (reduce) m = 1;
+    phase.textContent = m > .98 ? 'resolved' : t < .45 ? 'matching' : 'refreshing';
+    ctx.clearRect(0, 0, W, H);
+    const pos = pts.map(p => {
+      const h = hubs[p.k], wob = reduce ? 0 : Math.sin(now / 1400 + p.w) * 4;
+      return {k: p.k, x: p.sx + (h.x + p.ox - p.sx) * m + wob, y: p.sy + (h.y + p.oy - p.sy) * m + wob * .6};
+    });
+    ctx.lineWidth = 1;
+    for (let i = 0; i < K; i++) {
+      const a = hubs[i], b = hubs[(i + 1) % K], c = hubs[(i + 3) % K];
+      ctx.strokeStyle = `rgba(226,83,31,${.55 * m})`;
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      if (i < 3) { ctx.strokeStyle = `rgba(239,233,220,${.12 * m})`; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(c.x, c.y); ctx.stroke(); }
+    }
+    for (const p of pos) {
+      const h = hubs[p.k];
+      ctx.strokeStyle = `rgba(239,233,220,${.08 + .22 * m})`;
+      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(h.x, h.y); ctx.stroke();
+    }
+    if (m < .9) {
+      ctx.strokeStyle = `rgba(239,233,220,${.1 * (1 - m)})`;
+      for (let i = 0; i < pos.length; i++) for (let j = i + 1; j < pos.length; j++) {
+        const dx = pos[i].x - pos[j].x, dy = pos[i].y - pos[j].y;
+        if (dx * dx + dy * dy < 4200) { ctx.beginPath(); ctx.moveTo(pos[i].x, pos[i].y); ctx.lineTo(pos[j].x, pos[j].y); ctx.stroke(); }
+      }
+    }
+    ctx.fillStyle = '#efe9dc';
+    for (const p of pos) { ctx.beginPath(); ctx.arc(p.x, p.y, 2.6, 0, 6.283); ctx.fill(); }
+    hubs.forEach((h, i) => {
+      ctx.globalAlpha = .25 + .75 * m;
+      ctx.fillStyle = i === 0 ? '#e2531f' : '#15130f';
+      ctx.strokeStyle = '#e2531f'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(h.x, h.y, 5 + 5 * m, 0, 6.283); ctx.fill(); ctx.stroke();
+      ctx.globalAlpha = 1;
+    });
+    if (!reduce) requestAnimationFrame(frame);
   }
-  link(parentX, height * .5, childX, height * .88, true);
-}
-new ResizeObserver(drawOwnership).observe(graph);
-let frame;
-years.forEach((button, index) => button.addEventListener('click', () => {
-  years.forEach(year => year.setAttribute('aria-pressed', String(year === button)));
-  graph.classList.toggle('old', index === 0);
-  document.querySelector('#trace').textContent = index === 0
-    ? 'In FY24, Bay Holdings owned Cove Logistics. Following the chain leads to Harbour Group. Select FY25 to see what changed.'
-    : 'In FY25, Cove moved from Bay Holdings to Reef Capital. Harbour Group remained the ultimate owner.';
-  cancelAnimationFrame(frame);
-  const until = performance.now() + 500;
-  function redraw(now) {
-    drawOwnership();
-    if (now < until) frame = requestAnimationFrame(redraw);
+  layout();
+  new ResizeObserver(() => { layout(); if (reduce) frame(0); }).observe(cv);
+  requestAnimationFrame(frame);
+})();
+
+// Case 01: ownership trace across financial years.
+(() => {
+  const btns = document.querySelectorAll('.seg button');
+  const trace = document.getElementById('trace');
+  const $ = id => document.getElementById(id);
+  const copy = {
+    24: 'In FY24, Bay Holdings owned Cove Logistics, and Harbour Group sat above Bay. Switch to FY25 to see what changed.',
+    25: 'In FY25, Cove moved from Bay Holdings to Reef Capital. Follow the new path up and Harbour Group is still the ultimate owner.'
+  };
+  btns.forEach(b => b.addEventListener('click', () => {
+    const old = b.dataset.fy === '24';
+    btns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    $('e-bay-cove').setAttribute('class', 'edge ' + (old ? 'on' : 'off'));
+    $('e-reef-cove').setAttribute('class', 'edge ' + (old ? 'off' : 'on'));
+    $('e-bay').setAttribute('class', 'edge' + (old ? ' on' : ''));
+    $('e-reef').setAttribute('class', 'edge' + (old ? '' : ' on'));
+    $('n-bay').setAttribute('class', 'n' + (old ? ' hot' : ''));
+    $('n-reef').setAttribute('class', 'n' + (old ? '' : ' hot'));
+    trace.textContent = copy[b.dataset.fy];
+  }));
+})();
+
+// Case 02: a consumer that ignores replayed event IDs.
+(() => {
+  const base = [['login-01', 'customer login'], ['draft-02', 'draft saved'], ['submit-03', 'application submitted']];
+  const stream = document.getElementById('stream');
+  const replay = document.getElementById('replayBtn'), reset = document.getElementById('resetBtn');
+  const status = document.getElementById('status'), initial = status.textContent;
+  let received = [];
+  function row(id, label, dup) {
+    const d = document.createElement('div');
+    d.className = 'ev' + (dup ? ' dup' : '');
+    d.innerHTML = `<span>${id}</span><em>${dup ? 'duplicate · skipped' : label}</em>`;
+    stream.prepend(d);
+    while (stream.children.length > 5) stream.lastChild.remove();
   }
-  frame = requestAnimationFrame(redraw);
-}));
-const events = ['login-01', 'draft-02', 'submit-03'];
-const reset = document.querySelector('#reset');
-const message = document.querySelector('#status');
-const initial = message.textContent;
-function renderEvents() {
-  const unique = new Set(events).size;
-  document.querySelector('#received').textContent = events.length;
-  document.querySelector('#unique').textContent = unique;
-  reset.hidden = events.length === unique;
-  message.textContent = reset.hidden ? initial :
-    'Received ' + events.length + ' events. The ID submit-03 was already recorded, so the count stays at ' + unique + ' unique events and one submission.';
-}
-document.querySelector('#replay').addEventListener('click', () => {
-  events.push('submit-03');
-  renderEvents();
-});
-reset.addEventListener('click', () => {
-  events.length = 3;
-  renderEvents();
-  document.querySelector('#replay').focus();
-});
+  function tally() {
+    const u = new Set(received).size;
+    document.getElementById('received').textContent = received.length;
+    document.getElementById('unique').textContent = u;
+    reset.hidden = received.length === u;
+  }
+  function init() {
+    stream.innerHTML = ''; received = [];
+    base.forEach(([id, l]) => { received.push(id); row(id, l, false); });
+    tally(); status.textContent = initial;
+  }
+  replay.addEventListener('click', () => {
+    received.push('submit-03'); row('submit-03', '', true); tally();
+    const extra = received.length - 3;
+    status.textContent = `Received ${received.length} events. submit-03 was already stored, so the replay${extra > 1 ? 's were' : ' was'} skipped: still 3 unique events and exactly one submission on the dashboard.`;
+  });
+  reset.addEventListener('click', () => { init(); replay.focus(); });
+  init();
+})();
+
+// Fade sections in as they scroll into view.
+(() => {
+  const els = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), {rootMargin: '0px 0px -8% 0px'});
+  els.forEach(e => io.observe(e));
+})();
 </script>
 </body>
 </html>
