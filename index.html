@@ -84,24 +84,90 @@ nav,footer{font-size:13px}nav strong{font-size:23px}
 .node{padding:9px}.graph{height:238px}
 }
 @media(prefers-reduced-motion:reduce){.leaf{transition:none}}
+
+:root{--ink:#102322;--paper:#f6f6ef;--blue:#006953;--line:#c9d2c9;--mute:#40534f;--night:#091917;--mint:#adf9d3}
+.mast{background:var(--night);color:var(--paper);overflow:hidden}
+nav{border-color:#ffffff2b}
+nav strong span,.mast .small,.mast a:hover{color:var(--mint)}
+.hero{position:relative;display:flex;min-height:clamp(480px,44vw,615px);padding:72px 0}
+.intro{width:56%;z-index:1;pointer-events:none}
+.intro a{pointer-events:auto}
+h1{font-size:clamp(68px,8.8vw,120px);font-weight:600;line-height:1.04;white-space:nowrap}
+h1 em,h2 em{font-family:Georgia,serif;font-weight:400;letter-spacing:-.07em}
+h1 em{color:var(--mint)}
+.intro p{max-width:39ch;color:#d2dfd9;font-size:clamp(19px,1.65vw,23px);line-height:1.48}
+.small,.mono{letter-spacing:.08em}
+.button,.demo button{background:var(--mint);color:var(--night);border-radius:30px;padding:15px 23px}
+.mast .button:hover,.demo button:hover{background:white;color:var(--night)}
+#sculpture{position:absolute;right:-6%;width:56%;height:100%;top:0;cursor:crosshair}
+#experience{border:0}
+h2{font-size:clamp(44px,5.5vw,76px);font-weight:600;margin-bottom:0}
+h2 em{color:var(--blue)}
+.story{grid-template-columns:1.1fr 1fr;align-items:center;gap:7%;padding:52px 0}
+.story h3{font-size:clamp(30px,3vw,42px);font-weight:600}
+.story .small{margin-bottom:18px}
+.story time{display:block;margin:6px 0 20px;color:var(--mute)}
+.story details{margin-top:20px}
+.story summary{font-size:15px;color:var(--blue);padding:12px 0;font-weight:600}
+.story details p{margin:0 0 16px}
+figure{background:#e3f0e6;border-color:#c7dacb}
+.graph{background:radial-gradient(#a1c5b9 .8px,transparent .9px) center/15px 15px}
+.switch{background:#caddd0}
+.node{border-color:#94bbab;box-shadow:0 4px 10px #183d2610}
+figcaption{border-color:#c7dacb}
+.demo{background:var(--night);padding:clamp(20px,3vw,40px);margin:0;border-radius:18px}
+.demo .mono,.counts b{color:var(--mint)}
+.counts{margin:30px 0}
+.counts b{font-size:56px;font-weight:500;letter-spacing:-.05em}
+.demo p{color:#d2dfd9}
+#reset{background:transparent;color:white;text-decoration:underline}
+.projects{margin-top:44px}
+@media(max-width:850px){
+.hero{flex-direction:column;align-items:start;padding:50px 0 0;gap:0}
+.intro{width:100%;pointer-events:auto}
+h1{font-size:clamp(48px,15vw,98px)}
+#sculpture{position:relative;width:100%;right:auto;height:clamp(235px,67vw,365px)}
+.story{grid-template-columns:1fr;gap:20px;padding:36px 0}
+.links{gap:18px;flex-wrap:wrap}
+}
 </style>
 </head>
 <body>
+<div class="mast">
 <header>
   <nav aria-label="Main">
     <strong>dm<span>.</span></strong>
     <div><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="https://www.linkedin.com/in/dpbeing/">LinkedIn ↗</a></div>
   </nav>
 </header>
-<main>
+
+<div style="width:min(1180px,90%);margin:auto">
   <div class="hero">
     <div class="intro">
       <span class="small">SENIOR DATA ENGINEER · SYDNEY</span>
-      <h1>Deep Mehta<span>.</span></h1>
-      <p>I build data platforms that help auditors trace corporate ownership and bankers follow loan applications in real time. I lead delivery across AWS and Azure, working hands-on with Spark, Kafka, graph databases and generative AI.</p>
-      <div class="links"><a class="button" href="Deep_Mehta_Resume.pdf" download>Download résumé ↓</a><a href="https://github.com/databydeep">GitHub ↗</a></div>
+      <h1>Deep <em>Mehta</em></h1>
+      <p>I build streaming pipelines for banks and AI tools for government auditors. My work spans Kafka, Spark and graph databases, from platform design to production on AWS and Azure.</p>
+      <div class="links"><a class="button" href="#experience">Explore my work ↓</a><a href="Deep_Mehta_Resume.pdf" download>Résumé ↓</a><a href="https://github.com/databydeep">GitHub ↗</a></div>
     </div>
-    <figure aria-label="Interactive ownership example">
+    <canvas id="sculpture" aria-hidden="true"></canvas>
+  </div>
+</div>
+</div>
+<main>
+  <section id="experience">
+    <h2>Selected <em>work</em></h2>
+    <article class="story">
+      <div>
+        <span class="small">REVENUE NSW · SENIOR DATA ENGINEER</span>
+        <time>Jul 2024 – Present</time>
+        <h3 id="revenue-dashboard">From 5–10 SQL queries to one business search dashboard</h3>
+        <p>Who controlled a business last year? I built a secure dashboard that lets auditors enter an ABN or ACN, follow ownership paths and compare financial years. The project targets an 80% reduction in investigation effort.</p>
+        <details><summary>How I built the search</summary>
+          <p>I matched records with PySpark and Splink, modelled ownership in Amazon Neptune and used LangGraph to retrieve historical records. I restricted AI requests to approved tasks and sanitised inputs before sending them to Amazon Bedrock.</p>
+          <p>Across the platform, I built and maintained 200+ ETL jobs and used test-driven development to verify historical grouping rules.</p>
+        </details>
+      </div>
+      <figure aria-label="Interactive ownership example">
       <div class="controls">
         <strong>Who owns Cove?</strong>
         <div class="switch" role="group" aria-label="Financial year">
@@ -118,34 +184,26 @@ nav,footer{font-size:13px}nav strong{font-size:23px}
       </div>
       <figcaption><span class="mono">OWNERSHIP TRACE · FICTIONAL DATA</span><span id="trace" aria-live="polite">In FY25, Cove moved from Bay Holdings to Reef Capital. Harbour Group remained the ultimate owner.</span></figcaption>
     </figure>
-  </div>
-  <section id="experience">
-    <h2>Engineering experience</h2>
-    <article class="story">
-      <div class="role"><strong>Revenue NSW</strong>Senior Data Engineer<time>Jul 2024 – Present</time></div>
-      <div>
-        <span class="small">REVENUE NSW · SELECTED WORK</span>
-        <h3 id="revenue-dashboard">From 5–10 SQL queries to one business search dashboard</h3>
-        <p>Auditors needed to establish who controlled a business at a particular point in time. I built a dashboard where they can enter an ABN or ACN, follow ownership paths and compare group membership across financial years.</p>
-        <p>I used PySpark and Splink to match records across systems, modelled ownership in Amazon Neptune and used LangGraph to retrieve historical records. I restricted AI requests to approved tasks and sanitised inputs before sending them to Amazon Bedrock.</p>
-        <p>The dashboard targets an 80% reduction in investigation effort. Across the platform, I built and maintained 200+ ETL jobs and used test-driven development to check historical grouping rules.</p>
-      </div>
     </article>
     <article class="story">
-      <div class="role"><strong>Cognizant</strong>Solution Engineer, Big Data<time>Jun 2021 – Feb 2024</time></div>
       <div>
-        <span class="small">WESTPAC · KAFKA · HBASE · DATA LAKE</span>
-        <h3>Following a loan application from login to submission</h3>
-        <p>For Westpac’s banker dashboard, I built the consumer framework that processed customer logins, saved drafts and submissions. A separate team owned the producer APIs. I managed Kafka topic subscriptions, schemas, partitioning, delivery guarantees and recovery.</p>
-        <p>The framework wrote events to HBase in real time and fed the data lake for analytics. I led design and delivery across 5+ Westpac initiatives and built reusable Python libraries that helped cut project costs by 20%.</p>
-        <div class="demo">
+        <span class="small">WESTPAC VIA COGNIZANT · SOLUTION ENGINEER, BIG DATA</span>
+        <time>Jun 2021 – Feb 2024</time>
+        <h3>Tracking a loan application from login to submission</h3>
+        <p>I built the Kafka consumer framework behind Westpac’s banker dashboard. It captured logins, saved drafts and submissions, wrote events to HBase in real time and sent them to the data lake for analytics.</p>
+        <details><summary>Inside the streaming pipeline</summary>
+          <p>Another team managed the producer APIs. I handled topic subscriptions, schemas, partitioning, delivery guarantees and recovery on the consumer side.</p>
+          <p>I led design and delivery across 5+ Westpac initiatives and built reusable Python libraries that contributed to a 20% reduction in project costs.</p>
+        </details>
+      </div>
+      <div class="demo">
           <div class="mono">EVENT REPLAY · SIMULATED DATA</div>
           <div class="counts"><span><b id="received">3</b>Events received</span><span><b id="unique">3</b>Unique events</span></div>
           <button id="replay">Replay submission ↻</button>
           <button id="reset" hidden>Reset</button>
           <p id="status" aria-live="polite">Login, draft saved, application submitted. What happens if the submission arrives again?</p>
         </div>
-      </div>
+
     </article>
         <details>
           <summary>
@@ -163,7 +221,7 @@ nav,footer{font-size:13px}nav strong{font-size:23px}
         </details>
       </section>
       <section id="projects">
-        <h2>Independent projects</h2>
+        <h2>Independent <em>projects</em></h2>
         <div class="projects">
           <article>
             <span class="small">PYTHON · GITHUB ACTIONS · PYTORCH · HUGGING FACE</span>
@@ -190,6 +248,53 @@ nav,footer{font-size:13px}nav strong{font-size:23px}
       <a href="https://www.linkedin.com/in/dpbeing/">Contact on LinkedIn ↗</a>
     </footer>
   <script>
+// Project cross-sections of a trefoil onto the canvas, back to front.
+const sculpture = document.querySelector('#sculpture');
+const pen = sculpture.getContext('2d');
+const turn = Math.PI * 2;
+let angle = 0;
+function project(t) {
+  const x = Math.sin(t) + 2 * Math.sin(2*t);
+  const y = Math.cos(t) - 2 * Math.cos(2*t);
+  const z = -Math.sin(3*t);
+  return [x*Math.cos(angle) + z*Math.sin(angle), y, z*Math.cos(angle) - x*Math.sin(angle)];
+}
+function drawKnot() {
+  const {width, height} = sculpture.getBoundingClientRect();
+  const ratio = Math.min(devicePixelRatio, 2);
+  sculpture.width = width * ratio;
+  sculpture.height = height * ratio;
+  const unit = Math.min(width/7.9, height/7.35) * ratio;
+  pen.setTransform(unit,0,0,unit,width*ratio/2,height*ratio*.54);
+  pen.rotate(-.22);
+  const rings = Array.from({length:240}, (_,i) => {
+    const t = i * turn / 240;
+    const [x,y,z] = project(t);
+    const [dx,dy,dz] = project(t+.001).map((v,j) => v-[x,y,z][j]);
+    return {x,y,z,rotation:Math.atan2(dy,dx), tilt:Math.abs(dz)/Math.hypot(dx,dy,dz)};
+  });
+  pen.lineWidth = 1.25 * ratio / unit;
+  pen.fillStyle = '#091917';
+  for (const ring of rings.sort((a,b) => a.z-b.z)) {
+    pen.beginPath();
+    pen.ellipse(ring.x,ring.y,.73*ring.tilt,.73,ring.rotation,0,turn);
+    pen.fill();
+    pen.strokeStyle = 'hsl(' + (169+ring.x*12) + ' 82% ' + (64+ring.z*13) + '%)';
+    pen.stroke();
+  }
+}
+new ResizeObserver(drawKnot).observe(sculpture);
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  sculpture.addEventListener('pointermove', event => {
+    angle = (event.offsetX/sculpture.clientWidth-.5)*.88;
+    drawKnot();
+  });
+  sculpture.addEventListener('pointerleave', () => {
+    angle = 0;
+    drawKnot();
+  });
+}
+
 const graph = document.querySelector('.graph');
 const canvas = graph.querySelector('canvas');
 const context = canvas.getContext('2d');
@@ -208,7 +313,7 @@ function drawOwnership() {
     context.moveTo(x, y);
     const middle = (y + endY) / 2;
     context.bezierCurveTo(x, middle, endX, middle, endX, endY);
-    context.strokeStyle = active ? '#244ce1' : '#99abdb';
+    context.strokeStyle = active ? '#006953' : '#94bbab';
     context.lineWidth = active ? 3 : 1.5;
     context.stroke();
   }
